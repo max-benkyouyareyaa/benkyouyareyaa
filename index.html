@@ -3,291 +3,1166 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>積分1 不定積分 問題＆解説</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <title>積分 演習・公式まとめ</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
   <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-alt: #f8fafd;
+      --ink: #172033;
+      --muted: #58657c;
+      --line: #dde3ee;
+      --accent: #1d4ed8;
+      --accent-soft: #e8effe;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --point-bg: #eef4ff;
+      --point-line: #3b82f6;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(23, 32, 51, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
-      background: #f4f6f9;
-      color: #1f2937;
       margin: 0;
-      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
       line-height: 1.7;
     }
-    .container {
-      max-width: 760px;
+
+    header.app-header {
+      background: linear-gradient(135deg, #13294b 0%, #1d4ed8 100%);
+      color: #fff;
+      padding: 24px 18px 20px;
+      box-shadow: 0 4px 16px rgba(19, 41, 75, 0.18);
+    }
+
+    .header-inner {
+      max-width: 980px;
       margin: 0 auto;
     }
-    header {
-      background: #1e3a8a;
-      color: #fff;
-      padding: 20px 24px;
-      border-radius: 12px;
-      margin-bottom: 20px;
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
     }
-    header h1 {
-      margin: 0 0 6px;
-      font-size: 1.4rem;
-    }
-    header p {
+
+    h1 {
       margin: 0;
+      font-size: 1.55rem;
+      letter-spacing: 0.03em;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
       font-size: 0.9rem;
-      opacity: 0.9;
+      color: rgba(255, 255, 255, 0.86);
     }
-    .card {
-      background: #fff;
+
+    .progress-box {
+      margin-top: 16px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      padding: 12px 14px;
     }
-    .badge {
-      display: inline-block;
-      background: #dbeafe;
-      color: #1d4ed8;
-      font-size: 0.85rem;
-      font-weight: bold;
-      padding: 2px 10px;
-      border-radius: 999px;
+
+    .progress-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.88rem;
       margin-bottom: 8px;
     }
-    button {
-      background: #2563eb;
-      color: #fff;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-size: 0.95rem;
+
+    .progress-bar-track {
+      width: 100%;
+      height: 9px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: #4ade80;
+      transition: width 0.25s ease;
+    }
+
+    main.container {
+      max-width: 980px;
+      margin: 20px auto 56px;
+      padding: 0 16px;
+    }
+
+    .primary-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .primary-tab {
+      background: var(--surface);
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
       cursor: pointer;
-      margin-top: 10px;
+      box-shadow: var(--shadow);
+      transition: all 0.15s ease;
     }
-    button:hover {
-      background: #1d4ed8;
+
+    .primary-tab:hover {
+      border-color: var(--accent);
     }
-    /* 解説エリアはデフォルトで非表示・文字と数式を赤色に統一 */
-    .kaisetsu {
+
+    .primary-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .filter-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .filter-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .chip-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .chip-btn.warn-chip.active {
+      background: var(--warn);
+      border-color: var(--warn);
+      color: #fff;
+    }
+
+    .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .shuffle-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .action-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .action-btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--accent);
+    }
+
+    .action-btn.primary {
+      background: var(--accent-soft);
+      border-color: #93c5fd;
+      color: var(--accent);
+    }
+
+    .count-summary {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .formula-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .formula-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      color: var(--accent);
+      border-bottom: 2px solid var(--accent-soft);
+      padding-bottom: 6px;
+    }
+
+    .formula-item {
+      padding: 8px 0;
+      border-bottom: 1px solid #eef2f7;
+      font-size: 0.94rem;
+    }
+
+    .formula-item:last-child {
+      border-bottom: none;
+    }
+
+    .formula-title {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 2px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .problem-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .problem-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .problem-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge.level-基礎 {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .badge.level-応用 {
+      background: #ede9fe;
+      color: #6d28d9;
+    }
+
+    .badge.level-発展 {
+      background: #fce7f3;
+      color: #be185d;
+    }
+
+    .badge.level-入試対策 {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .status-group {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .status-btn {
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      color: var(--muted);
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .status-btn.active-done {
+      background: var(--ok-soft);
+      border-color: #86efac;
+      color: var(--ok);
+    }
+
+    .status-btn.active-review {
+      background: var(--warn-soft);
+      border-color: #fcd34d;
+      color: var(--warn);
+    }
+
+    .status-btn.active-none {
+      background: #e2e8f0;
+      border-color: #cbd5e1;
+      color: var(--ink);
+    }
+
+    .problem-heading {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .problem-statement {
+      font-size: 1.02rem;
+      margin: 6px 0 12px;
+      overflow-x: auto;
+    }
+
+    details.solution-box {
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+    }
+
+    details.solution-box > summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.94rem;
+      user-select: none;
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    details.solution-box > summary::-webkit-details-marker {
       display: none;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px dashed #fca5a5;
-      color: #dc2626;
     }
-    .kaisetsu.open {
+
+    .solution-body {
+      margin-top: 12px;
+    }
+
+    .point-box {
+      background: var(--point-bg);
+      border-left: 4px solid var(--point-line);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+    }
+
+    .point-title {
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
       display: block;
     }
-    .kaisetsu .katex,
-    .kaisetsu .katex * {
-      color: #dc2626 !important;
+
+    .steps-box {
+      font-size: 0.95rem;
+      overflow-x: auto;
     }
-    .point {
-      background: #fef2f2;
-      border-left: 4px solid #dc2626;
-      color: #b91c1c;
-      padding: 10px 14px;
-      border-radius: 8px;
+
+    .step-line {
+      margin: 6px 0;
+    }
+
+    .answer-box {
       margin-top: 10px;
-      font-size: 0.92rem;
+      padding: 10px 12px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      font-weight: 700;
+      color: #14532d;
+      overflow-x: auto;
+    }
+
+    .table-wrap {
+      margin: 12px 0;
+      overflow-x: auto;
+    }
+
+    table.correspondence-table {
+      border-collapse: collapse;
+      min-width: 240px;
+      background: #fff;
+      font-size: 0.9rem;
+    }
+
+    table.correspondence-table th,
+    table.correspondence-table td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 12px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    table.correspondence-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+
+    .pagination {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .page-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .page-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    @media (max-width: 600px) {
+      .primary-tabs {
+        grid-template-columns: 1fr;
+      }
+      h1 {
+        font-size: 1.32rem;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>積分1 不定積分：$\int x^n\,dx, \int (ax+b)^n\,dx$</h1>
-      <p>次の不定積分を計算せよ。（ただし $C$ は積分定数とする）</p>
-    </header>
-
-    <div class="card">
-      <span class="badge">(1) 3乗根・$x^n$ の積分</span>
-      <p>$\displaystyle\int \sqrt[3]{x}\,dx$</p>
-      <button type="button" onclick="toggleKaisetsu('k1', this)">解説を見る</button>
-      <div id="k1" class="kaisetsu">
-        <p><strong>1. 指数で表す</strong><br />
-        $\sqrt[3]{x} = x^{\frac{1}{3}}$</p>
-        <p><strong>2. 積分する</strong><br />
-        $\displaystyle\int x^{\frac{1}{3}}\,dx = \dfrac{1}{\frac{1}{3}+1}x^{\frac{1}{3}+1} + C = \dfrac{3}{4}x^{\frac{4}{3}} + C$</p>
-        <p><strong>答：</strong> $\dfrac{3}{4}x^{\frac{4}{3}} + C$</p>
-        <div class="point">ポイント：根号は $\sqrt[n]{x^m} = x^{\frac{m}{n}}$ のように分数の指数に直してから公式に当てはめます。</div>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div>
+          <h1>積分 演習・公式まとめ</h1>
+          <p class="subtitle">公式まとめ・不定積分・定積分（基礎／応用／発展／入試対策問題）</p>
+        </div>
+      </div>
+      <div class="progress-box">
+        <div class="progress-meta">
+          <span id="progressText">完了: 0 / 0 問（0%）</span>
+          <span id="reviewCountText">要復習: 0 問</span>
+        </div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
       </div>
     </div>
+  </header>
 
-    <div class="card">
-      <span class="badge">(2) 積と3乗根・指数法則</span>
-      <p>$\displaystyle\int x\sqrt[3]{x^2}\,dx$</p>
-      <button type="button" onclick="toggleKaisetsu('k2', this)">解説を見る</button>
-      <div id="k2" class="kaisetsu">
-        <p><strong>1. 1つの $x$ の累乗にまとめる</strong><br />
-        $x\sqrt[3]{x^2} = x^1 \cdot x^{\frac{2}{3}} = x^{1 + \frac{2}{3}} = x^{\frac{5}{3}}$</p>
-        <p><strong>2. 積分する</strong><br />
-        $\displaystyle\int x^{\frac{5}{3}}\,dx = \dfrac{1}{\frac{5}{3}+1}x^{\frac{5}{3}+1} + C = \dfrac{3}{8}x^{\frac{8}{3}} + C$</p>
-        <p><strong>答：</strong> $\dfrac{3}{8}x^{\frac{8}{3}} + C$</p>
-        <div class="point">ポイント：積の形はそのまま積分できないので、指数を足して $x^\alpha$ の形にまとめてから積分します。</div>
-      </div>
+  <main class="container">
+    <nav class="primary-tabs" aria-label="区分切り替え">
+      <button type="button" class="primary-tab active" data-section="formulas">公式まとめ</button>
+      <button type="button" class="primary-tab" data-section="indefinite">不定積分</button>
+      <button type="button" class="primary-tab" data-section="definite">定積分</button>
+    </nav>
+
+    <section id="formulaSection" aria-label="公式まとめ"></section>
+
+    <div id="problemWorkspace" style="display: none;">
+      <section class="panel" aria-label="フィルターと表示操作">
+        <div class="filter-row" id="levelFilterRow">
+          <span class="filter-label">区分・レベル:</span>
+          <button type="button" class="chip-btn active" data-level="ALL">すべて</button>
+          <button type="button" class="chip-btn" data-level="基礎">基礎</button>
+          <button type="button" class="chip-btn" data-level="応用">応用</button>
+          <button type="button" class="chip-btn" data-level="発展">発展</button>
+          <button type="button" class="chip-btn" data-level="入試対策">入試対策問題</button>
+        </div>
+
+        <div class="filter-row" id="statusFilterRow">
+          <span class="filter-label">学習状況:</span>
+          <button type="button" class="chip-btn active" data-status="ALL">すべて</button>
+          <button type="button" class="chip-btn warn-chip" data-status="review">要復習のみ</button>
+          <button type="button" class="chip-btn" data-status="done">完了のみ</button>
+          <button type="button" class="chip-btn" data-status="none">未着手のみ</button>
+        </div>
+
+        <div class="toolbar-right">
+          <div class="shuffle-controls">
+            <button type="button" class="action-btn primary" id="toggleShuffleBtn">並び順: 教科書順</button>
+            <button type="button" class="action-btn" id="reshuffleBtn">再シャッフル</button>
+            <button type="button" class="action-btn" id="resetOrderBtn">教科書順に戻す</button>
+          </div>
+          <div class="count-summary" id="countSummary">0件表示</div>
+        </div>
+      </section>
+
+      <section class="problem-list" id="problemList"></section>
+      <nav class="pagination" id="pagination" aria-label="ページ送り"></nav>
     </div>
+  </main>
 
-    <div class="card">
-      <span class="badge">(3) 分母にルート・負の指数</span>
-      <p>$\displaystyle\int \dfrac{1}{\sqrt{x}}\,dx$</p>
-      <button type="button" onclick="toggleKaisetsu('k3', this)">解説を見る</button>
-      <div id="k3" class="kaisetsu">
-        <p><strong>1. 負の指数で表す</strong><br />
-        $\dfrac{1}{\sqrt{x}} = \dfrac{1}{x^{\frac{1}{2}}} = x^{-\frac{1}{2}}$</p>
-        <p><strong>2. 積分する</strong><br />
-        $\displaystyle\int x^{-\frac{1}{2}}\,dx = \dfrac{1}{-\frac{1}{2}+1}x^{-\frac{1}{2}+1} + C = 2x^{\frac{1}{2}} + C = 2\sqrt{x} + C$</p>
-        <p><strong>答：</strong> $2\sqrt{x} + C$</p>
-        <div class="point">ポイント：分母の $x^\alpha$ は $x^{-\alpha}$ に書き換えます。$\displaystyle\int \dfrac{dx}{\sqrt{x}} = 2\sqrt{x} + C$ は頻出なので結果も覚えておくと便利です。</div>
-      </div>
-    </div>
-
-    <div class="card">
-      <span class="badge">(4) 展開して項ごとに分ける</span>
-      <p>$\displaystyle\int \dfrac{(x - 3)(x + 2)}{\sqrt{x}}\,dx$</p>
-      <button type="button" onclick="toggleKaisetsu('k4', this)">解説を見る</button>
-      <div id="k4" class="kaisetsu">
-        <p><strong>1. 分子を展開し、各項を指数で表す</strong><br />
-        $\dfrac{(x - 3)(x + 2)}{\sqrt{x}} = \dfrac{x^2 - x - 6}{x^{\frac{1}{2}}} = x^{\frac{3}{2}} - x^{\frac{1}{2}} - 6x^{-\frac{1}{2}}$</p>
-        <p><strong>2. 項ごとに積分する</strong><br />
-        $\displaystyle\int \left(x^{\frac{3}{2}} - x^{\frac{1}{2}} - 6x^{-\frac{1}{2}}\right) dx = \dfrac{2}{5}x^{\frac{5}{2}} - \dfrac{2}{3}x^{\frac{3}{2}} - 12x^{\frac{1}{2}} + C$</p>
-        <p><strong>答：</strong> $\dfrac{2}{5}x^{\frac{5}{2}} - \dfrac{2}{3}x^{\frac{3}{2}} - 12x^{\frac{1}{2}} + C$</p>
-        <div class="point">ポイント：分数式は $\dfrac{A + B}{C} = \dfrac{A}{C} + \dfrac{B}{C}$ のように項ごとに分けてから積分します。</div>
-      </div>
-    </div>
-
-    <div class="card">
-      <span class="badge">(5) 分数式・$\log |x|$ の形</span>
-      <p>$\displaystyle\int \dfrac{x^2 + 2x + 3}{x^2}\,dx$</p>
-      <button type="button" onclick="toggleKaisetsu('k5', this)">解説を見る</button>
-      <div id="k5" class="kaisetsu">
-        <p><strong>1. 分数を各項に分ける</strong><br />
-        $\dfrac{x^2 + 2x + 3}{x^2} = 1 + \dfrac{2}{x} + 3x^{-2}$</p>
-        <p><strong>2. 項ごとに積分する</strong><br />
-        $\displaystyle\int \left(1 + \dfrac{2}{x} + 3x^{-2}\right) dx = x + 2\log|x| - \dfrac{3}{x} + C$</p>
-        <p><strong>答：</strong> $x + 2\log|x| - \dfrac{3}{x} + C$</p>
-        <div class="point">ポイント：$n = -1$（$\dfrac{1}{x}$ の項）だけは $\log|x|$ になります。絶対値 $|x|$ を忘れないようにしましょう。</div>
-      </div>
-    </div>
-
-    <div class="card">
-      <span class="badge">(6) $(ax+b)^n$ の積分</span>
-      <p>$\displaystyle\int (2x + 1)^9\,dx$</p>
-      <button type="button" onclick="toggleKaisetsu('k6', this)">解説を見る</button>
-      <div id="k6" class="kaisetsu">
-        <p><strong>1. 1次式の合成関数の積分公式を使う</strong><br />
-        $2x + 1$ を1つのかたまりとみて積分し、$x$ の係数 $2$ の逆数 $\dfrac{1}{2}$ をかけます。</p>
-        <p><strong>2. 計算をまとめる</strong><br />
-        $\displaystyle\int (2x + 1)^9\,dx = \dfrac{1}{2} \cdot \dfrac{1}{10}(2x + 1)^{10} + C = \dfrac{1}{20}(2x + 1)^{10} + C$</p>
-        <p><strong>答：</strong> $\dfrac{1}{20}(2x + 1)^{10} + C$</p>
-        <div class="point">ポイント：$\displaystyle\int (ax+b)^n\,dx = \dfrac{1}{a}\cdot\dfrac{1}{n+1}(ax+b)^{n+1} + C$（$n \neq -1$）。$x$ の係数 $a$ で割るのを忘れないのがコツです。</div>
-      </div>
-    </div>
-
-    <div class="card">
-      <span class="badge">(7) $\dfrac{1}{ax+b}$ の積分</span>
-      <p>$\displaystyle\int \dfrac{1}{2x - 1}\,dx$</p>
-      <button type="button" onclick="toggleKaisetsu('k7', this)">解説を見る</button>
-      <div id="k7" class="kaisetsu">
-        <p><strong>1. $\dfrac{1}{ax+b}$ の公式を使う</strong><br />
-        分母が1次式なので $\log|2x - 1|$ になり、$x$ の係数 $2$ の逆数 $\dfrac{1}{2}$ をかけます。</p>
-        <p><strong>2. 答えを書く</strong><br />
-        $\displaystyle\int \dfrac{1}{2x - 1}\,dx = \dfrac{1}{2}\log|2x - 1| + C$</p>
-        <p><strong>答：</strong> $\dfrac{1}{2}\log|2x - 1| + C$</p>
-        <div class="point">ポイント：$\displaystyle\int \dfrac{1}{ax+b}\,dx = \dfrac{1}{a}\log|ax+b| + C$。微分して元の式に戻るか確かめるとミスを防げます。</div>
-      </div>
-    </div>
-
-    <div class="card">
-      <span class="badge">(8) $(ax+b)^n$ の応用・負の係数</span>
-      <p>$\displaystyle\int \dfrac{1}{\sqrt{5 - x}}\,dx$</p>
-      <button type="button" onclick="toggleKaisetsu('k8', this)">解説を見る</button>
-      <div id="k8" class="kaisetsu">
-        <p><strong>1. $(5 - x)^{-\frac{1}{2}}$ の形にする</strong><br />
-        $\dfrac{1}{\sqrt{5 - x}} = (5 - x)^{-\frac{1}{2}}$</p>
-        <p><strong>2. 公式を当てはめる</strong><br />
-        $5 - x = -x + 5$ なので $x$ の係数は $-1$ です。<br />
-        $\displaystyle\int (5 - x)^{-\frac{1}{2}}\,dx = \dfrac{1}{-1} \cdot 2(5 - x)^{\frac{1}{2}} + C = -2\sqrt{5 - x} + C$</p>
-        <p><strong>答：</strong> $-2\sqrt{5 - x} + C$</p>
-        <div class="point">ポイント：$5 - x$ は $x$ の係数が $-1$ なので、$\dfrac{1}{-1} = -1$ をかけるのを忘れないようにしましょう。</div>
-      </div>
-    </div>
-  </div>
-<div class="card">
-      <span class="badge">積分3 (1) $f'(x)\{f(x)\}^n$ の積分</span>
-      <p>次の不定積分を計算せよ。<br />$\displaystyle\int (x - 1)(x^2 - 2x + 3)^5\,dx$</p>
-      <button type="button" onclick="toggleKaisetsu('k11', this)">解説を見る</button>
-      <div id="k11" class="kaisetsu">
-        <p><strong>1. $f'(x)\{f(x)\}^n$ の形に見る</strong><br />
-        $(x^2 - 2x + 3)' = 2x - 2 = 2(x - 1)$ なので、<br />
-        $(x - 1)(x^2 - 2x + 3)^5 = \dfrac{1}{2}(x^2 - 2x + 3)'(x^2 - 2x + 3)^5$</p>
-        <p><strong>2. 公式を当てはめて積分する</strong><br />
-        $\displaystyle\int (x - 1)(x^2 - 2x + 3)^5\,dx = \dfrac{1}{2} \cdot \dfrac{1}{6}(x^2 - 2x + 3)^6 + C = \dfrac{1}{12}(x^2 - 2x + 3)^6 + C$</p>
-        <p><strong>答：</strong> $\dfrac{1}{12}(x^2 - 2x + 3)^6 + C$</p>
-        <div class="point">ポイント：かっこの中 $x^2 - 2x + 3$ を微分した $2(x-1)$ が外にあることに気づけば、展開せずに一気に積分できます。</div>
-      </div>
-    </div>
-
-    <div class="card">
-      <span class="badge">積分3 (2) $\dfrac{f'(x)}{f(x)}$ の積分（$\log$ の形）</span>
-      <p>次の不定積分を計算せよ。<br />$\displaystyle\int \dfrac{2x - 1}{x^2 - x + 1}\,dx$</p>
-      <button type="button" onclick="toggleKaisetsu('k12', this)">解説を見る</button>
-      <div id="k12" class="kaisetsu">
-        <p><strong>1. 分子が分母の導関数になっていることを確認する</strong><br />
-        $(x^2 - x + 1)' = 2x - 1$ なので、<br />
-        $\dfrac{2x - 1}{x^2 - x + 1} = \dfrac{(x^2 - x + 1)'}{x^2 - x + 1}$</p>
-        <p><strong>2. $\log$ の公式で積分する</strong><br />
-        また、$x^2 - x + 1 = \left(x - \dfrac{1}{2}\right)^2 + \dfrac{3}{4} > 0$ より常に正なので絶対値は外せます。<br />
-        $\displaystyle\int \dfrac{2x - 1}{x^2 - x + 1}\,dx = \log(x^2 - x + 1) + C$</p>
-        <p><strong>答：</strong> $\log(x^2 - x + 1) + C$</p>
-        <div class="point">ポイント：$\displaystyle\int \dfrac{f'(x)}{f(x)}\,dx = \log|f(x)| + C$。今回のように真数 $x^2 - x + 1$ が常に正（平方完成して確かめられる）のときは、絶対値記号ではなく普通の丸かっこ $(\quad)$ にします。</div>
-      </div>
-    </div>
-
-    <div class="card">
-      <span class="badge">積分3 (3) 分母に根号がある合成関数の積分</span>
-      <p>次の不定積分を計算せよ。<br />$\displaystyle\int \dfrac{x + 2}{\sqrt{x^2 + 4x + 1}}\,dx$</p>
-      <button type="button" onclick="toggleKaisetsu('k13', this)">解説を見る</button>
-      <div id="k13" class="kaisetsu">
-        <p><strong>1. 負の指数と導関数の積の形にする</strong><br />
-        $(x^2 + 4x + 1)' = 2x + 4 = 2(x + 2)$ なので、<br />
-        $\dfrac{x + 2}{\sqrt{x^2 + 4x + 1}} = \dfrac{1}{2}(x^2 + 4x + 1)'(x^2 + 4x + 1)^{-\frac{1}{2}}$</p>
-        <p><strong>2. 積分する</strong><br />
-        $\displaystyle\int \dfrac{x + 2}{\sqrt{x^2 + 4x + 1}}\,dx = \dfrac{1}{2} \cdot 2\sqrt{x^2 + 4x + 1} + C = \sqrt{x^2 + 4x + 1} + C$</p>
-        <p><strong>答：</strong> $\sqrt{x^2 + 4x + 1} + C$</p>
-        <div class="point">ポイント：$\dfrac{1}{\sqrt{f(x)}} = \{f(x)\}^{-\frac{1}{2}}$ と見ます。$n = -\dfrac{1}{2}$ なので、積分すると指数が $+\dfrac{1}{2}$ になり、係数に $\dfrac{1}{\frac{1}{2}} = 2$ が出てきます。</div>
-      </div>
-    </div>
-
-    <div class="card">
-      <span class="badge">積分3 (4) 根号を含む合成関数の積分</span>
-      <p>次の不定積分を計算せよ。<br />$\displaystyle\int (x - 3)\sqrt{x^2 - 6x + 1}\,dx$</p>
-      <button type="button" onclick="toggleKaisetsu('k14', this)">解説を見る</button>
-      <div id="k14" class="kaisetsu">
-        <p><strong>1. $\frac{1}{2}$ 乗と導関数の積の形にする</strong><br />
-        $(x^2 - 6x + 1)' = 2x - 6 = 2(x - 3)$ なので、<br />
-        $(x - 3)\sqrt{x^2 - 6x + 1} = \dfrac{1}{2}(x^2 - 6x + 1)'(x^2 - 6x + 1)^{\frac{1}{2}}$</p>
-        <p><strong>2. 積分する</strong><br />
-        $\displaystyle\int (x - 3)\sqrt{x^2 - 6x + 1}\,dx = \dfrac{1}{2} \cdot \dfrac{2}{3}(x^2 - 6x + 1)^{\frac{3}{2}} + C = \dfrac{1}{3}\sqrt{(x^2 - 6x + 1)^3} + C$</p>
-        <p><strong>答：</strong> $\dfrac{1}{3}\sqrt{(x^2 - 6x + 1)^3} + C$（$\dfrac{1}{3}(x^2 - 6x + 1)\sqrt{x^2 - 6x + 1} + C$ でも可）</p>
-        <div class="point">ポイント：$\sqrt{f(x)} = \{f(x)\}^{\frac{1}{2}}$ なので、積分すると指数は $\dfrac{1}{2} + 1 = \dfrac{3}{2}$ になり、逆数の $\dfrac{2}{3}$ が前に出ます。</div>
-      </div>
-    </div>
-```[cite: 11, 12]
-
----
-
-### 貼り付け位置
-1. GitHubで `index.html` の鉛筆マーク（Edit）を開きます。
-2. いちばん下の問題のカードが終わる `</div>` のすぐ下（全体の閉じタグ `</div>` と `<script>` の手前）に上のコードを貼り付けて **Commit changes** を押せば追加完了です！
   <script>
-    function toggleKaisetsu(id, btn) {
-      const el = document.getElementById(id);
-      const isOpen = el.classList.toggle("open");
-      btn.textContent = isOpen ? "解説を隠す" : "解説を見る";
+    const STORAGE_KEY = "integral_study_progress_v1";
+    const PAGE_SIZE = 20;
+
+    const FORMULA_GROUPS = [
+      {
+        title: "1. 三角関数の相互関係・倍角公式",
+        items: [
+          {
+            label: "ピタゴラスの恒等式",
+            math: "$$\\sin^2\\theta + \\cos^2\\theta = 1, \\quad 1 + \\tan^2\\theta = \\frac{1}{\\cos^2\\theta}$$"
+          },
+          {
+            label: "半角・2倍角の変形",
+            math: "$$\\cos^2\\theta = \\frac{1 + \\cos 2\\theta}{2}, \\quad \\sin^2\\theta = \\frac{1 - \\cos 2\\theta}{2}$$"
+          },
+          {
+            label: "負角の公式",
+            math: "$$\\sin(-\\theta) = -\\sin\\theta, \\quad \\cos(-\\theta) = \\cos\\theta$$"
+          }
+        ]
+      },
+      {
+        title: "2. 置換積分の定番パターン",
+        items: [
+          {
+            label: "無理関数 $\\sqrt{a^2 - x^2}$ 型（$a > 0$）",
+            math: "$$x = a\\sin\\theta \\ \\left(-\\frac{\\pi}{2} \\leqq \\theta \\leqq \\frac{\\pi}{2}\\right), \\quad dx = a\\cos\\theta\\,d\\theta$$"
+          },
+          {
+            label: "分数関数 $\\dfrac{1}{x^2 + a^2}$ 型（$a > 0$）",
+            math: "$$x = a\\tan\\theta \\ \\left(-\\frac{\\pi}{2} < \\theta < \\frac{\\pi}{2}\\right), \\quad dx = \\frac{a}{\\cos^2\\theta}\\,d\\theta$$"
+          },
+          {
+            label: "定積分の置換積分",
+            math: "$$\\int_a^b f(g(x))g'(x)\\,dx = \\int_{g(a)}^{g(b)} f(t)\\,dt$$"
+          }
+        ]
+      },
+      {
+        title: "3. 定積分の対称性・折り返し等式",
+        items: [
+          {
+            label: "$[0, a]$ の折り返し（$a > 0$）",
+            math: "$$\\int_0^a f(x)\\,dx = \\int_0^a f(a - x)\\,dx$$"
+          },
+          {
+            label: "$\\left[0, \\frac{\\pi}{2}\\right]$ の $\\sin$ と $\\cos$ の入れ替え",
+            math: "$$\\int_0^{\\frac{\\pi}{2}} f(\\sin x)\\,dx = \\int_0^{\\frac{\\pi}{2}} f(\\cos x)\\,dx$$"
+          },
+          {
+            label: "$[0, \\pi]$ における $x f(\\sin x)$ の等式",
+            math: "$$\\int_0^{\\pi} x f(\\sin x)\\,dx = \\frac{\\pi}{2} \\int_0^{\\pi} f(\\sin x)\\,dx$$"
+          },
+          {
+            label: "$[-a, a]$ と $1 + e^{-x}$ の等式（$f(x) = f(-x)$ のとき）",
+            math: "$$\\int_{-a}^a \\frac{f(x)}{1 + e^{-x}}\\,dx = \\int_0^a f(x)\\,dx$$"
+          }
+        ]
+      }
+    ];
+
+    const PROBLEMS = [
+      // --- 不定積分（教科書の流れ：基礎 -> 応用 -> 発展 -> 入試対策） ---
+      {
+        id: "indef-basic-1",
+        section: "indefinite",
+        level: "基礎",
+        topic: "基本の不定積分・指数関数",
+        title: "不定積分 1",
+        statement: "$$\\int (2e^x - 3x^2)\\,dx$$ を求めよ。",
+        point: "各項を線形性で分けて基本公式 $\\int e^x\\,dx = e^x + C$、$\\int x^n\\,dx = \\frac{1}{n+1}x^{n+1} + C$ を適用します。",
+        steps: [
+          "$$\\int (2e^x - 3x^2)\\,dx = 2\\int e^x\\,dx - 3\\int x^2\\,dx$$",
+          "$$= 2e^x - 3 \\cdot \\frac{1}{3}x^3 + C = 2e^x - x^3 + C$$"
+        ],
+        answer: "$$2e^x - x^3 + C \\quad (C \\text{ は積分定数})$$"
+      },
+      {
+        id: "indef-basic-2",
+        section: "indefinite",
+        level: "基礎",
+        topic: "基本の不定積分・三角関数",
+        title: "不定積分 2",
+        statement: "$$\\int (4\\cos x + 5\\sin x)\\,dx$$ を求めよ。",
+        point: "$(\\sin x)' = \\cos x$、$(\\cos x)' = -\\sin x$ に注意して符号を合わせます。",
+        steps: [
+          "$$\\int (4\\cos x + 5\\sin x)\\,dx = 4\\int \\cos x\\,dx + 5\\int \\sin x\\,dx$$",
+          "$$= 4\\sin x - 5\\cos x + C$$"
+        ],
+        answer: "$$4\\sin x - 5\\cos x + C \\quad (C \\text{ は積分定数})$$"
+      },
+      {
+        id: "indef-applied-1",
+        section: "indefinite",
+        level: "応用",
+        topic: "置換積分法（1次式型）",
+        title: "不定積分 3",
+        statement: "$$\\int (2x + 3)^5\\,dx$$ を求めよ。",
+        point: "中身を $t = 2x + 3$ とおくと $dt = 2\\,dx$ となるため、$\\frac{1}{2}$ を補います。",
+        table: {
+          headers: ["$x$", "$x \\to t$"],
+          rows: [["$t = 2x + 3$", "$dx = \\frac{1}{2}\\,dt$"]]
+        },
+        steps: [
+          "$$t = 2x + 3$$ とおくと $$\\frac{dt}{dx} = 2$$ より $$dx = \\frac{1}{2}\\,dt$$",
+          "$$\\int (2x + 3)^5\\,dx = \\int t^5 \\cdot \\frac{1}{2}\\,dt = \\frac{1}{2} \\cdot \\frac{1}{6}t^6 + C = \\frac{1}{12}(2x + 3)^6 + C$$"
+        ],
+        answer: "$$\\frac{1}{12}(2x + 3)^6 + C \\quad (C \\text{ は積分定数})$$"
+      },
+      {
+        id: "indef-applied-2",
+        section: "indefinite",
+        level: "応用",
+        topic: "部分積分法（指数×整式）",
+        title: "不定積分 4",
+        statement: "$$\\int x e^x\\,dx$$ を求めよ。",
+        point: "微分すると次数が下がる $x$ を微分側、積分しやすい $e^x$ を積分側に選びます。",
+        steps: [
+          "$$\\int x e^x\\,dx = \\int x (e^x)'\\,dx = x e^x - \\int x' e^x\\,dx$$",
+          "$$= x e^x - \\int e^x\\,dx = x e^x - e^x + C$$"
+        ],
+        answer: "$$(x - 1)e^x + C \\quad (C \\text{ は積分定数})$$"
+      },
+      {
+        id: "indef-advanced-1",
+        section: "indefinite",
+        level: "発展",
+        topic: "部分積分法（対数関数）",
+        title: "不定積分 5",
+        statement: "$$\\int \\log x\\,dx \\quad (x > 0)$$ を求めよ。",
+        point: "$$\\log x = 1 \\cdot \\log x$$ とみなし、$1 = (x)'$ として部分積分法を使います。",
+        steps: [
+          "$$\\int \\log x\\,dx = \\int (x)' \\log x\\,dx = x\\log x - \\int x (\\log x)'\\,dx$$",
+          "$$= x\\log x - \\int x \\cdot \\frac{1}{x}\\,dx = x\\log x - \\int 1\\,dx = x\\log x - x + C$$"
+        ],
+        answer: "$$x\\log x - x + C \\quad (C \\text{ は積分定数})$$"
+      },
+      {
+        id: "indef-exam-1",
+        section: "indefinite",
+        level: "入試対策",
+        topic: "不定積分（三角関数・倍角変形）",
+        title: "不定積分 入試対策 1",
+        statement: "$$\\int \\cos^2 2x\\,dx$$ を求めよ。",
+        point: "偶数の積は半角公式 $\\cos^2\\alpha = \\frac{1 + \\cos 2\\alpha}{2}$ で次数を下げます（$\\alpha = 2x$ なので $2\\alpha = 4x$）。",
+        steps: [
+          "$$\\cos^2 2x = \\frac{1 + \\cos 4x}{2}$$ であるから",
+          "$$\\int \\cos^2 2x\\,dx = \\frac{1}{2}\\int (1 + \\cos 4x)\\,dx = \\frac{1}{2}\\left(x + \\frac{1}{4}\\sin 4x\\right) + C = \\frac{1}{2}x + \\frac{1}{8}\\sin 4x + C$$"
+        ],
+        answer: "$$\\frac{1}{2}x + \\frac{1}{8}\\sin 4x + C \\quad (C \\text{ は積分定数})$$"
+      },
+
+      // --- 定積分（普通の定積分：基礎 -> 応用 -> 発展 -> 置換積分） ---
+      {
+        id: "def-basic-1",
+        section: "definite",
+        level: "基礎",
+        topic: "定積分の基本計算",
+        title: "定積分 1",
+        statement: "$$\\int_0^2 (3x^2 + 2x)\\,dx$$ を求めよ。",
+        point: "原始関数 $x^3 + x^2$ を求めて上端 $2$ と下端 $0$ を代入して差をとります。",
+        steps: [
+          "$$\\int_0^2 (3x^2 + 2x)\\,dx = \\Big[x^3 + x^2\\Big]_0^2$$",
+          "$$= (2^3 + 2^2) - (0^3 + 0^2) = 8 + 4 = 12$$"
+        ],
+        answer: "$$12$$"
+      },
+      {
+        id: "def-applied-1",
+        section: "definite",
+        level: "応用",
+        topic: "定積分の部分積分",
+        title: "定積分 2",
+        statement: "$$\\int_0^1 x e^{2x}\\,dx$$ を求めよ。",
+        point: "$$e^{2x} = \\left(\\frac{1}{2}e^{2x}\\right)'$$ とおいて部分積分法を適用します。",
+        steps: [
+          "$$\\int_0^1 x e^{2x}\\,dx = \\left[\\frac{1}{2}x e^{2x}\\right]_0^1 - \\int_0^1 \\frac{1}{2}e^{2x}\\,dx$$",
+          "$$= \\frac{1}{2}e^2 - 0 - \\left[\\frac{1}{4}e^{2x}\\right]_0^1 = \\frac{1}{2}e^2 - \\left(\\frac{1}{4}e^2 - \\frac{1}{4}\\right) = \\frac{1}{4}e^2 + \\frac{1}{4}$$",
+          "$$= \\frac{e^2 + 1}{4}$$"
+        ],
+        answer: "$$\\frac{e^2 + 1}{4}$$"
+      },
+      {
+        id: "def-advanced-1",
+        section: "definite",
+        level: "発展",
+        topic: "無理関数の定積分（$x = a\\sin\\theta$ の置換）",
+        title: "定積分 3",
+        statement: "次の定積分を求めよ。<br>(1) $$\\int_0^{\\frac{a}{2}} \\sqrt{a^2 - x^2}\\,dx \\quad (a > 0)$$ &emsp; (2) $$\\int_0^{\\sqrt{2}} \\frac{dx}{\\sqrt{4 - x^2}}$$",
+        point: "$$\\sqrt{a^2 - x^2}$$ の形には $x = a\\sin\\theta$ とおきます。$\\theta$ の範囲で $\\cos\\theta \\geqq 0$（または $> 0$）を確認して根号を外します。",
+        table: {
+          headers: ["(1) $x$", "$0 \\to \\frac{a}{2}$", "|", "(2) $x$", "$0 \\to \\sqrt{2}$"],
+          rows: [["$\\theta$", "$0 \\to \\frac{\\pi}{6}$", "|", "$\\theta$", "$0 \\to \\frac{\\pi}{4}$"]]
+        },
+        steps: [
+          "(1) $$x = a\\sin\\theta \\ \\left(0 \\leqq \\theta \\leqq \\frac{\\pi}{6}\\right)$$ とおくと $$dx = a\\cos\\theta\\,d\\theta$$。この区間で $$\\cos\\theta > 0$$ であるから $$\\sqrt{a^2 - x^2} = \\sqrt{a^2(1 - \\sin^2\\theta)} = a\\cos\\theta$$。",
+          "$$\\int_0^{\\frac{a}{2}} \\sqrt{a^2 - x^2}\\,dx = \\int_0^{\\frac{\\pi}{6}} a^2\\cos^2\\theta\\,d\\theta = a^2 \\int_0^{\\frac{\\pi}{6}} \\frac{1 + \\cos 2\\theta}{2}\\,d\\theta = \\frac{a^2}{2}\\left[\\theta + \\frac{\\sin 2\\theta}{2}\\right]_0^{\\frac{\\pi}{6}} = \\frac{a^2}{2}\\left(\\frac{\\pi}{6} + \\frac{\\sqrt{3}}{4}\\right) = \\frac{a^2}{4}\\left(\\frac{\\pi}{3} + \\frac{\\sqrt{3}}{2}\\right)$$",
+          "(2) $$x = 2\\sin\\theta \\ \\left(0 \\leqq \\theta \\leqq \\frac{\\pi}{4}\\right)$$ とおくと $$dx = 2\\cos\\theta\\,d\\theta$$。この区間で $$\\cos\\theta > 0$$ であるから $$\\sqrt{4 - x^2} = 2\\cos\\theta$$。",
+          "$$\\int_0^{\\sqrt{2}} \\frac{dx}{\\sqrt{4 - x^2}} = \\int_0^{\\frac{\\pi}{4}} \\frac{2\\cos\\theta}{2\\cos\\theta}\\,d\\theta = \\int_0^{\\frac{\\pi}{4}} d\\theta = [\\theta]_0^{\\frac{\\pi}{4}} = \\frac{\\pi}{4}$$"
+        ],
+        answer: "(1) $$\\frac{a^2}{4}\\left(\\frac{\\pi}{3} + \\frac{\\sqrt{3}}{2}\\right)$$ &emsp; (2) $$\\frac{\\pi}{4}$$"
+      },
+      {
+        id: "def-advanced-2",
+        section: "definite",
+        level: "発展",
+        topic: "無理関数の定積分（$x = a\\sin\\theta$ の置換・応用）",
+        title: "定積分 4",
+        statement: "次の定積分を求めよ。<br>(1) $$\\int_0^3 \\sqrt{9 - x^2}\\,dx$$ &emsp; (2) $$\\int_0^2 \\frac{dx}{\\sqrt{16 - x^2}}$$ &emsp; (3) $$\\int_0^{\\sqrt{3}} \\frac{x^2}{\\sqrt{4 - x^2}}\\,dx$$",
+        point: "いずれも $\\sqrt{a^2 - x^2}$ を含むため $x = a\\sin\\theta$ とおきます。(3) は分子に $x^2$ があるので $\\sin^2\\theta = \\frac{1 - \\cos 2\\theta}{2}$ を用います。",
+        table: {
+          headers: ["(1) $x$", "$0 \\to 3$", "|", "(2) $x$", "$0 \\to 2$", "|", "(3) $x$", "$0 \\to \\sqrt{3}$"],
+          rows: [["$\\theta$", "$0 \\to \\frac{\\pi}{2}$", "|", "$\\theta$", "$0 \\to \\frac{\\pi}{6}$", "|", "$\\theta$", "$0 \\to \\frac{\\pi}{3}$"]]
+        },
+        steps: [
+          "(1) $$x = 3\\sin\\theta \\ \\left(0 \\leqq \\theta \\leqq \\frac{\\pi}{2}\\right)$$ とおくと $$dx = 3\\cos\\theta\\,d\\theta$$、$$\\sqrt{9 - x^2} = 3\\cos\\theta$$。よって $$\\int_0^3 \\sqrt{9 - x^2}\\,dx = \\int_0^{\\frac{\\pi}{2}} 9\\cos^2\\theta\\,d\\theta = \\frac{9}{2}\\left[\\theta + \\frac{\\sin 2\\theta}{2}\\right]_0^{\\frac{\\pi}{2}} = \\frac{9}{4}\\pi$$。",
+          "(2) $$x = 4\\sin\\theta \\ \\left(0 \\leqq \\theta \\leqq \\frac{\\pi}{6}\\right)$$ とおくと $$dx = 4\\cos\\theta\\,d\\theta$$、$$\\sqrt{16 - x^2} = 4\\cos\\theta$$。よって $$\\int_0^2 \\frac{dx}{\\sqrt{16 - x^2}} = \\int_0^{\\frac{\\pi}{6}} d\\theta = \\frac{\\pi}{6}$$。",
+          "(3) $$x = 2\\sin\\theta \\ \\left(0 \\leqq \\theta \\leqq \\frac{\\pi}{3}\\right)$$ とおくと $$dx = 2\\cos\\theta\\,d\\theta$$、$$\\sqrt{4 - x^2} = 2\\cos\\theta$$。よって $$\\int_0^{\\sqrt{3}} \\frac{x^2}{\\sqrt{4 - x^2}}\\,dx = \\int_0^{\\frac{\\pi}{3}} 4\\sin^2\\theta\\,d\\theta = 2\\left[\\theta - \\frac{\\sin 2\\theta}{2}\\right]_0^{\\frac{\\pi}{3}} = \\frac{2}{3}\\pi - \\frac{\\sqrt{3}}{2}$$。"
+        ],
+        answer: "(1) $$\\frac{9}{4}\\pi$$ &emsp; (2) $$\\frac{\\pi}{6}$$ &emsp; (3) $$\\frac{2}{3}\\pi - \\frac{\\sqrt{3}}{2}$$"
+      },
+      {
+        id: "def-advanced-3",
+        section: "definite",
+        level: "発展",
+        topic: "分数関数の定積分（$x = a\\tan\\theta$ の置換）",
+        title: "定積分 5",
+        statement: "次の定積分を求めよ。<br>(1) $$\\int_1^{\\sqrt{3}} \\frac{dx}{x^2 + 3}$$ &emsp; (2) $$\\int_{-1}^1 \\frac{dx}{x^2 + 2x + 5}$$",
+        point: "$$\\frac{1}{x^2 + a^2}$$ の形には $x = a\\tan\\theta$（$-\\frac{\\pi}{2} < \\theta < \\frac{\\pi}{2}$）とおき、$$1 + \\tan^2\\theta = \\frac{1}{\\cos^2\\theta}$$ で約分します。(2) は先に平方完成します。",
+        table: {
+          headers: ["(1) $x$", "$1 \\to \\sqrt{3}$", "|", "(2) $x$", "$-1 \\to 1$"],
+          rows: [["$\\theta$", "$\\frac{\\pi}{6} \\to \\frac{\\pi}{4}$", "|", "$\\theta$", "$0 \\to \\frac{\\pi}{4}$"]]
+        },
+        steps: [
+          "(1) $$x = \\sqrt{3}\\tan\\theta$$ とおくと $$dx = \\frac{\\sqrt{3}}{\\cos^2\\theta}\\,d\\theta$$。$$\\int_1^{\\sqrt{3}} \\frac{dx}{x^2 + 3} = \\int_{\\frac{\\pi}{6}}^{\\frac{\\pi}{4}} \\frac{1}{3(\\tan^2\\theta + 1)} \\cdot \\frac{\\sqrt{3}}{\\cos^2\\theta}\\,d\\theta = \\frac{\\sqrt{3}}{3}\\int_{\\frac{\\pi}{6}}^{\\frac{\\pi}{4}} d\\theta = \\frac{\\sqrt{3}}{3}\\left(\\frac{\\pi}{4} - \\frac{\\pi}{6}\\right) = \\frac{\\sqrt{3}}{36}\\pi$$。",
+          "(2) $$x^2 + 2x + 5 = (x + 1)^2 + 4$$。$$x + 1 = 2\\tan\\theta$$ とおくと $$dx = \\frac{2}{\\cos^2\\theta}\\,d\\theta$$。$$\\int_{-1}^1 \\frac{dx}{x^2 + 2x + 5} = \\int_0^{\\frac{\\pi}{4}} \\frac{1}{4(\\tan^2\\theta + 1)} \\cdot \\frac{2}{\\cos^2\\theta}\\,d\\theta = \\frac{1}{2}\\int_0^{\\frac{\\pi}{4}} d\\theta = \\frac{\\pi}{8}$$。"
+        ],
+        answer: "(1) $$\\frac{\\sqrt{3}}{36}\\pi$$ &emsp; (2) $$\\frac{\\pi}{8}$$"
+      },
+      {
+        id: "def-advanced-4",
+        section: "definite",
+        level: "発展",
+        topic: "分数関数の定積分（$x = a\\tan\\theta$ の置換・平方完成と根号）",
+        title: "定積分 6",
+        statement: "次の定積分を求めよ。<br>(1) $$\\int_0^{\\sqrt{3}} \\frac{dx}{1 + x^2}$$ &emsp; (2) $$\\int_1^4 \\frac{dx}{x^2 - 2x + 4}$$ &emsp; (3) $$\\int_0^{\\sqrt{2}} \\frac{dx}{(x^2 + 2)\\sqrt{x^2 + 2}}$$",
+        point: "分母に $u^2 + a^2$ があるとき $u = a\\tan\\theta$ とおくと、$$u^2 + a^2 = a^2(1 + \\tan^2\\theta) = \\frac{a^2}{\\cos^2\\theta}$$ となり計算がすっきりします。",
+        table: {
+          headers: ["(1) $x$", "$0 \\to \\sqrt{3}$", "|", "(2) $x$", "$1 \\to 4$", "|", "(3) $x$", "$0 \\to \\sqrt{2}$"],
+          rows: [["$\\theta$", "$0 \\to \\frac{\\pi}{3}$", "|", "$\\theta$", "$0 \\to \\frac{\\pi}{3}$", "|", "$\\theta$", "$0 \\to \\frac{\\pi}{4}$"]]
+        },
+        steps: [
+          "(1) $$x = \\tan\\theta$$ とおくと $$dx = \\frac{d\\theta}{\\cos^2\\theta}$$。$$\\int_0^{\\sqrt{3}} \\frac{dx}{1 + x^2} = \\int_0^{\\frac{\\pi}{3}} \\frac{1}{1 + \\tan^2\\theta} \\cdot \\frac{d\\theta}{\\cos^2\\theta} = \\int_0^{\\frac{\\pi}{3}} d\\theta = \\frac{\\pi}{3}$$。",
+          "(2) $$x^2 - 2x + 4 = (x - 1)^2 + 3$$。$$x - 1 = \\sqrt{3}\\tan\\theta$$ とおくと $$dx = \\frac{\\sqrt{3}}{\\cos^2\\theta}\\,d\\theta$$。$$\\int_1^4 \\frac{dx}{(x - 1)^2 + 3} = \\int_0^{\\frac{\\pi}{3}} \\frac{1}{3(\\tan^2\\theta + 1)} \\cdot \\frac{\\sqrt{3}}{\\cos^2\\theta}\\,d\\theta = \\frac{\\sqrt{3}}{3}\\int_0^{\\frac{\\pi}{3}} d\\theta = \\frac{\\sqrt{3}}{9}\\pi$$。",
+          "(3) $$x = \\sqrt{2}\\tan\\theta \\ \\left(0 \\leqq \\theta \\leqq \\frac{\\pi}{4}\\right)$$ とおくと $$dx = \\frac{\\sqrt{2}}{\\cos^2\\theta}\\,d\\theta$$。$$(x^2 + 2)^{\\frac{3}{2}} = \\left(\\frac{2}{\\cos^2\\theta}\\right)^{\\frac{3}{2}} = \\frac{2\\sqrt{2}}{\\cos^3\\theta}$$ であるから、$$\\int_0^{\\sqrt{2}} \\frac{dx}{(x^2 + 2)\\sqrt{x^2 + 2}} = \\int_0^{\\frac{\\pi}{4}} \\frac{\\cos^3\\theta}{2\\sqrt{2}} \\cdot \\frac{\\sqrt{2}}{\\cos^2\\theta}\\,d\\theta = \\frac{1}{2}\\int_0^{\\frac{\\pi}{4}} \\cos\\theta\\,d\\theta = \\frac{1}{2}[\\sin\\theta]_0^{\\frac{\\pi}{4}} = \\frac{\\sqrt{2}}{4}$$。"
+        ],
+        answer: "(1) $$\\frac{\\pi}{3}$$ &emsp; (2) $$\\frac{\\sqrt{3}}{9}\\pi$$ &emsp; (3) $$\\frac{\\sqrt{2}}{4}$$"
+      },
+      {
+        id: "def-advanced-5",
+        section: "definite",
+        level: "発展",
+        topic: "置換積分法を利用した定積分の等式の証明とその利用",
+        title: "定積分 7",
+        statement: "$f(x)$ は連続な関数、$a$ は正の定数とする。<br>(1) 等式 $$\\int_0^a f(x)\\,dx = \\int_0^a f(a - x)\\,dx$$ を証明せよ。<br>(2) (1) の等式を利用して、定積分 $$\\int_0^a \\frac{e^x}{e^x + e^{a - x}}\\,dx$$ を求めよ。",
+        point: "(1) は $a - x = t$ と置換すると積分区間が $[0, a]$ のまま向きが逆転し、符号と合わせて元に戻ります。(2) は $f(x)$ と $f(a-x)$ を足すと分子と分母が一致する点に注目します。",
+        table: {
+          headers: ["$x$", "$0 \\to a$"],
+          rows: [["$t$", "$a \\to 0$"]]
+        },
+        steps: [
+          "(1) $$a - x = t$$ とおくと $$x = a - t$$、$$dx = -dt$$。よって $$\\int_0^a f(a - x)\\,dx = \\int_a^0 f(t)(-dt) = \\int_0^a f(t)\\,dt = \\int_0^a f(x)\\,dx$$。",
+          "(2) $$I = \\int_0^a \\frac{e^x}{e^x + e^{a - x}}\\,dx$$、$$f(x) = \\frac{e^x}{e^x + e^{a - x}}$$ とすると、(1) より $$I = \\int_0^a f(a - x)\\,dx$$。また $$f(x) + f(a - x) = \\frac{e^x}{e^x + e^{a - x}} + \\frac{e^{a - x}}{e^{a - x} + e^x} = 1$$。よって $$2I = \\int_0^a 1\\,dx = a$$ より $$I = \\frac{a}{2}$$。"
+        ],
+        answer: "(1) 証明済 &emsp; (2) $$\\frac{a}{2}$$"
+      },
+      {
+        id: "def-advanced-6",
+        section: "definite",
+        level: "発展",
+        topic: "置換積分法を利用した定積分の等式の証明とその利用（偶関数）",
+        title: "定積分 8",
+        statement: "連続な関数 $f(x)$ は常に $f(x) = f(-x)$ を満たすものとする。<br>(1) 等式 $$\\int_{-a}^a \\frac{f(x)}{1 + e^{-x}}\\,dx = \\int_0^a f(x)\\,dx$$ を証明せよ。<br>(2) 定積分 $$\\int_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}} \\frac{x\\sin x}{1 + e^{-x}}\\,dx$$ を求めよ。",
+        point: "[-a, 0] の区間に $x = -t$ の置換を適用すると [0, a] の積分に変わり、$1 + e^t$ と $1 + e^{-t}$ を通分してまとめられます。(2) は $f(x) = x\\sin x$ が偶関数であることを確かめます。",
+        table: {
+          headers: ["$x$", "$-a \\to 0$"],
+          rows: [["$t$", "$a \\to 0$"]]
+        },
+        steps: [
+          "(1) $$x = -t$$ とおくと $$dx = -dt$$。$$\\int_{-a}^0 \\frac{f(x)}{1 + e^{-x}}\\,dx = \\int_a^0 \\frac{f(-t)}{1 + e^t}(-dt) = \\int_0^a \\frac{f(t)}{1 + e^t}\\,dt = \\int_0^a \\frac{f(x)}{1 + e^x}\\,dx$$。",
+          "したがって $$\\int_{-a}^a \\frac{f(x)}{1 + e^{-x}}\\,dx = \\int_0^a \\frac{f(x)}{1 + e^x}\\,dx + \\int_0^a \\frac{f(x)}{1 + e^{-x}}\\,dx = \\int_0^a \\frac{(1 + e^x)f(x)}{1 + e^x}\\,dx = \\int_0^a f(x)\\,dx$$。",
+          "(2) $$f(x) = x\\sin x$$ とすると $$f(-x) = (-x)\\sin(-x) = (-x)(-\\sin x) = x\\sin x = f(x)$$。よって (1) より $$\\int_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}} \\frac{x\\sin x}{1 + e^{-x}}\\,dx = \\int_0^{\\frac{\\pi}{2}} x\\sin x\\,dx = \\Big[-x\\cos x\\Big]_0^{\\frac{\\pi}{2}} + \\int_0^{\\frac{\\pi}{2}} \\cos x\\,dx = 0 + [\\sin x]_0^{\\frac{\\pi}{2}} = 1$$。"
+        ],
+        answer: "(1) 証明済 &emsp; (2) $$1$$"
+      },
+
+      // --- 定積分（入試対策問題：大学名伏せ字・手書きメモ除外） ---
+      {
+        id: "def-exam-1",
+        section: "definite",
+        level: "入試対策",
+        topic: "置換積分法を利用した定積分の等式の証明とその利用",
+        title: "定積分 入試対策 1",
+        statement: "連続な関数 $f(x)$ について、次の問いに答えよ。<br>(1) 等式 $$\\int_0^{\\frac{\\pi}{2}} f(\\sin x)\\,dx = \\int_0^{\\frac{\\pi}{2}} f(\\cos x)\\,dx$$ を証明せよ。<br>(2) 定積分 $$I = \\int_0^{\\frac{\\pi}{2}} \\frac{\\sin x}{\\sin x + \\cos x}\\,dx$$ を求めよ。",
+        point: "(1) は $x = \\frac{\\pi}{2} - t$ とおくと $\\sin\\left(\\frac{\\pi}{2} - t\\right) = \\cos t$ となります。(2) は同じ積分 $I$ を $\\cos x$ 側で表した式 $J$ と足し合わせると分子と分母が約分できます。",
+        table: {
+          headers: ["$x$", "$0 \\to \\frac{\\pi}{2}$"],
+          rows: [["$t$", "$\\frac{\\pi}{2} \\to 0$"]]
+        },
+        steps: [
+          "(1) $$x = \\frac{\\pi}{2} - t$$ とおくと $$dx = -dt$$、$$\\sin x = \\sin\\left(\\frac{\\pi}{2} - t\\right) = \\cos t$$。よって $$\\int_0^{\\frac{\\pi}{2}} f(\\sin x)\\,dx = \\int_{\\frac{\\pi}{2}}^0 f(\\cos t)(-dt) = \\int_0^{\\frac{\\pi}{2}} f(\\cos t)\\,dt = \\int_0^{\\frac{\\pi}{2}} f(\\cos x)\\,dx$$。",
+          "(2) (1) と同様の置換により $$I = \\int_0^{\\frac{\\pi}{2}} \\frac{\\sin\\left(\\frac{\\pi}{2} - t\\right)}{\\sin\\left(\\frac{\\pi}{2} - t\\right) + \\cos\\left(\\frac{\\pi}{2} - t\\right)}(-dt) = \\int_0^{\\frac{\\pi}{2}} \\frac{\\cos x}{\\cos x + \\sin x}\\,dx$$。これを $$J$$ とおくと $$I = J$$ であり、$$I + J = \\int_0^{\\frac{\\pi}{2}} \\frac{\\sin x + \\cos x}{\\sin x + \\cos x}\\,dx = \\int_0^{\\frac{\\pi}{2}} 1\\,dx = \\frac{\\pi}{2}$$。ゆえに $$2I = \\frac{\\pi}{2}$$ となり $$I = \\frac{\\pi}{4}$$。"
+        ],
+        answer: "(1) 証明済 &emsp; (2) $$\\frac{\\pi}{4}$$"
+      },
+      {
+        id: "def-exam-2",
+        section: "definite",
+        level: "入試対策",
+        topic: "置換積分法を利用した定積分の等式の証明とその利用",
+        title: "定積分 入試対策 2",
+        statement: "連続な関数 $f(x)$ について、次の問いに答えよ。<br>(1) 等式 $$\\int_0^{\\pi} x f(\\sin x)\\,dx = \\frac{\\pi}{2} \\int_0^{\\pi} f(\\sin x)\\,dx$$ を示せ。<br>(2) (1) の等式を利用して、定積分 $$\\int_0^{\\pi} \\frac{x\\sin x}{3 + \\sin^2 x}\\,dx$$ を求めよ。",
+        point: "(1) は $x = \\pi - t$ と置換すると $\\sin(\\pi - t) = \\sin t$ となり、$x$ の係数 $\\pi$ が前に出て元の積分と足し合わせられます。(2) は $\\sin^2 x = 1 - \\cos^2 x$ と直して $\\cos x = u$ と置換します。",
+        table: {
+          headers: ["(1) $x$", "$0 \\to \\pi$", "|", "(2) $x$", "$0 \\to \\pi$"],
+          rows: [["$t$", "$\\pi \\to 0$", "|", "$u$", "$1 \\to -1$"]]
+        },
+        steps: [
+          "(1) 左辺を $$I$$ とおき、$$x = \\pi - t$$ とすると $$dx = -dt$$、$$\\sin(\\pi - t) = \\sin t$$。$$I = \\int_{\\pi}^0 (\\pi - t)f(\\sin t)(-dt) = \\pi \\int_0^{\\pi} f(\\sin t)\\,dt - \\int_0^{\\pi} t f(\\sin t)\\,dt = \\pi \\int_0^{\\pi} f(\\sin x)\\,dx - I$$。よって $$2I = \\pi \\int_0^{\\pi} f(\\sin x)\\,dx$$ より $$I = \\frac{\\pi}{2}\\int_0^{\\pi} f(\\sin x)\\,dx$$。",
+          "(2) $$J = \\int_0^{\\pi} \\frac{x\\sin x}{3 + \\sin^2 x}\\,dx$$ とすると (1) より $$J = \\frac{\\pi}{2}\\int_0^{\\pi} \\frac{\\sin x}{3 + (1 - \\cos^2 x)}\\,dx = \\frac{\\pi}{2}\\int_0^{\\pi} \\frac{\\sin x}{4 - \\cos^2 x}\\,dx$$。",
+          "$$\\cos x = u$$ とおくと $$-\sin x\\,dx = du$$。$$J = \\frac{\\pi}{2}\\int_1^{-1} \\frac{-du}{4 - u^2} = \\frac{\\pi}{2}\\int_{-1}^1 \\frac{du}{4 - u^2} = \\frac{\\pi}{2} \\cdot 2\\int_0^1 \\frac{1}{4}\\left(\\frac{1}{2 + u} + \\frac{1}{2 - u}\\right)du = \\frac{\\pi}{4}\\Big[\\log(2 + u) - \\log(2 - u)\\Big]_0^1 = \\frac{\\pi}{4}\\log 3$$。"
+        ],
+        answer: "(1) 証明済 &emsp; (2) $$\\frac{\\pi}{4}\\log 3$$"
+      }
+    ];
+
+    let state = {
+      section: "formulas",
+      level: "ALL",
+      status: "ALL",
+      shuffled: false,
+      orderIds: PROBLEMS.map((p) => p.id),
+      page: 1,
+      progress: loadProgress()
+    };
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
     }
-    document.addEventListener("DOMContentLoaded", function () {
-      if (typeof renderMathInElement === "function") {
-        renderMathInElement(document.body, {
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+      } catch (e) {
+        // ストレージ制限時は無視
+      }
+    }
+
+    function getStatus(problemId) {
+      return state.progress[problemId] || "none";
+    }
+
+    function setStatus(problemId, nextStatus) {
+      if (nextStatus === "none") {
+        delete state.progress[problemId];
+      } else {
+        state.progress[problemId] = nextStatus;
+      }
+      saveProgress();
+      updateProgressHeader();
+      renderProblems();
+    }
+
+    function updateProgressHeader() {
+      const total = PROBLEMS.length;
+      let doneCount = 0;
+      let reviewCount = 0;
+      for (const p of PROBLEMS) {
+        const st = getStatus(p.id);
+        if (st === "done") doneCount++;
+        if (st === "review") reviewCount++;
+      }
+      const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+      document.getElementById("progressText").textContent = `完了: ${doneCount} / ${total} 問（${pct}%）`;
+      document.getElementById("reviewCountText").textContent = `要復習: ${reviewCount} 問`;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function applyShuffle() {
+      state.shuffled = true;
+      state.orderIds = shuffleArray(PROBLEMS.map((p) => p.id));
+      state.page = 1;
+      syncOrderButtons();
+      renderProblems();
+    }
+
+    function resetOrder() {
+      state.shuffled = false;
+      state.orderIds = PROBLEMS.map((p) => p.id);
+      state.page = 1;
+      syncOrderButtons();
+      renderProblems();
+    }
+
+    function syncOrderButtons() {
+      const btn = document.getElementById("toggleShuffleBtn");
+      btn.textContent = state.shuffled ? "並び順: シャッフル中" : "並び順: 教科書順";
+    }
+
+    function renderFormulas() {
+      const container = document.getElementById("formulaSection");
+      container.innerHTML = `<div class="formula-grid">${FORMULA_GROUPS.map((group) => `
+        <article class="formula-card">
+          <h3>${group.title}</h3>
+          ${group.items.map((item) => `
+            <div class="formula-item">
+              <span class="formula-title">${item.label}</span>
+              <div>${item.math}</div>
+            </div>
+          `).join("")}
+        </article>
+      `).join("")}</div>`;
+      typesetMath(container);
+    }
+
+    function getFilteredProblems() {
+      const orderMap = new Map();
+      state.orderIds.forEach((id, idx) => orderMap.set(id, idx));
+
+      return PROBLEMS
+        .filter((p) => p.section === state.section)
+        .filter((p) => state.level === "ALL" || p.level === state.level)
+        .filter((p) => state.status === "ALL" || getStatus(p.id) === state.status)
+        .sort((a, b) => (orderMap.get(a.id) ?? 0) - (orderMap.get(b.id) ?? 0));
+    }
+
+    function renderTable(tableData) {
+      if (!tableData || !Array.isArray(tableData.headers) || !Array.isArray(tableData.rows)) {
+        return "";
+      }
+      const ths = tableData.headers.map((h) => `<th>${h}</th>`).join("");
+      const trs = tableData.rows
+        .filter((r) => Array.isArray(r))
+        .map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join("")}</tr>`)
+        .join("");
+      return `
+        <div class="table-wrap">
+          <table class="correspondence-table">
+            <thead><tr>${ths}</tr></thead>
+            <tbody>${trs}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderProblems() {
+      const listEl = document.getElementById("problemList");
+      const paginationEl = document.getElementById("pagination");
+      const countEl = document.getElementById("countSummary");
+
+      const filtered = getFilteredProblems();
+      const totalItems = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(totalItems / PAGE_SIZE));
+      if (state.page > totalPages) state.page = totalPages;
+
+      const start = (state.page - 1) * PAGE_SIZE;
+      const pageItems = filtered.slice(start, start + PAGE_SIZE);
+
+      countEl.textContent = `${totalItems}件表示（${state.page} / ${totalPages}ページ）`;
+
+      if (pageItems.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">条件に一致する問題はありません。フィルターを変更してください。</div>`;
+        paginationEl.innerHTML = "";
+        return;
+      }
+
+      listEl.innerHTML = pageItems.map((p) => {
+        const st = getStatus(p.id);
+        const levelClass = p.level === "入試対策" ? "level-入試対策" : `level-${p.level}`;
+        const levelLabel = p.level === "入試対策" ? "入試対策問題" : p.level;
+        const stepsHtml = (p.steps || []).map((s) => `<div class="step-line">${s}</div>`).join("");
+
+        return `
+          <article class="problem-card" data-id="${p.id}">
+            <div class="problem-meta">
+              <div class="badges">
+                <span class="badge ${levelClass}">${levelLabel}</span>
+                <span class="badge">${p.topic}</span>
+              </div>
+              <div class="status-group" role="group" aria-label="学習状況">
+                <button type="button" class="status-btn ${st === "done" ? "active-done" : ""}" data-set-status="done">完了</button>
+                <button type="button" class="status-btn ${st === "review" ? "active-review" : ""}" data-set-status="review">要復習</button>
+                <button type="button" class="status-btn ${st === "none" ? "active-none" : ""}" data-set-status="none">未着手</button>
+              </div>
+            </div>
+            <h2 class="problem-heading">${p.title}</h2>
+            <div class="problem-statement">${p.statement}</div>
+            <details class="solution-box">
+              <summary>解説・解答を見る</summary>
+              <div class="solution-body">
+                <div class="point-box">
+                  <span class="point-title">着眼点・ポイント</span>
+                  <div>${p.point}</div>
+                </div>
+                ${renderTable(p.table)}
+                <div class="steps-box">${stepsHtml}</div>
+                <div class="answer-box">答：${p.answer}</div>
+              </div>
+            </details>
+          </article>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll(".status-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          const card = e.currentTarget.closest(".problem-card");
+          const id = card.getAttribute("data-id");
+          const next = e.currentTarget.getAttribute("data-set-status");
+          setStatus(id, next);
+        });
+      });
+
+      listEl.querySelectorAll("details.solution-box").forEach((det) => {
+        det.addEventListener("toggle", () => {
+          if (det.open) typesetMath(det);
+        });
+      });
+
+      renderPagination(totalPages);
+      typesetMath(listEl);
+    }
+
+    function renderPagination(totalPages) {
+      const paginationEl = document.getElementById("pagination");
+      if (totalPages <= 1) {
+        paginationEl.innerHTML = "";
+        return;
+      }
+      let html = `<button type="button" class="page-btn" ${state.page <= 1 ? "disabled" : ""} data-page="${state.page - 1}">前へ</button>`;
+      for (let i = 1; i <= totalPages; i++) {
+        html += `<button type="button" class="page-btn ${i === state.page ? "active" : ""}" data-page="${i}">${i}</button>`;
+      }
+      html += `<button type="button" class="page-btn" ${state.page >= totalPages ? "disabled" : ""} data-page="${state.page + 1}">次へ</button>`;
+      paginationEl.innerHTML = html;
+
+      paginationEl.querySelectorAll(".page-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetPage = Number(btn.getAttribute("data-page"));
+          if (!Number.isNaN(targetPage) && targetPage >= 1 && targetPage <= totalPages) {
+            state.page = targetPage;
+            renderProblems();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        });
+      });
+    }
+
+    function typesetMath(targetEl) {
+      if (typeof window.renderMathInElement === "function") {
+        window.renderMathInElement(targetEl || document.body, {
           delimiters: [
             { left: "$$", right: "$$", display: true },
             { left: "$", right: "$", display: false }
@@ -295,6 +1170,77 @@
           throwOnError: false
         });
       }
+    }
+
+    function switchSection(sectionName) {
+      state.section = sectionName;
+      state.page = 1;
+
+      document.querySelectorAll(".primary-tab").forEach((tab) => {
+        tab.classList.toggle("active", tab.getAttribute("data-section") === sectionName);
+      });
+
+      const formulaSec = document.getElementById("formulaSection");
+      const workspace = document.getElementById("problemWorkspace");
+
+      if (sectionName === "formulas") {
+        formulaSec.style.display = "block";
+        workspace.style.display = "none";
+        renderFormulas();
+      } else {
+        formulaSec.style.display = "none";
+        workspace.style.display = "block";
+        renderProblems();
+      }
+    }
+
+    document.querySelectorAll(".primary-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        switchSection(tab.getAttribute("data-section"));
+      });
+    });
+
+    document.querySelectorAll("#levelFilterRow .chip-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.level = btn.getAttribute("data-level");
+        state.page = 1;
+        document.querySelectorAll("#levelFilterRow .chip-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderProblems();
+      });
+    });
+
+    document.querySelectorAll("#statusFilterRow .chip-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.status = btn.getAttribute("data-status");
+        state.page = 1;
+        document.querySelectorAll("#statusFilterRow .chip-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderProblems();
+      });
+    });
+
+    document.getElementById("toggleShuffleBtn").addEventListener("click", () => {
+      if (state.shuffled) {
+        resetOrder();
+      } else {
+        applyShuffle();
+      }
+    });
+
+    document.getElementById("reshuffleBtn").addEventListener("click", () => {
+      applyShuffle();
+    });
+
+    document.getElementById("resetOrderBtn").addEventListener("click", () => {
+      resetOrder();
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      updateProgressHeader();
+      renderFormulas();
+      syncOrderButtons();
+      setTimeout(() => typesetMath(document.body), 150);
     });
   </script>
 </body>
