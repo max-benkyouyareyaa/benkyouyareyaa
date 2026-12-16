@@ -1,1 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>積分1 不定積分 問題＆解説</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+      background: #f4f6f9;
+      color: #1f2937;
+      margin: 0;
+      padding: 20px;
+      line-height: 1.7;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    header {
+      background: #1e3a8a;
+      color: #fff;
+      padding: 20px 24px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.4rem;
+    }
+    header p {
+      margin: 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 0.85rem;
+      font-weight: bold;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #1d4ed8;
+    }
+    /* 解説エリアはデフォルトで非表示・文字と数式を赤色に統一 */
+    .kaisetsu {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed #fca5a5;
+      color: #dc2626;
+    }
+    .kaisetsu.open {
+      display: block;
+    }
+    .kaisetsu .katex,
+    .kaisetsu .katex * {
+      color: #dc2626 !important;
+    }
+    .point {
+      background: #fef2f2;
+      border-left: 4px solid #dc2626;
+      color: #b91c1c;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>積分1 不定積分：$\int x^n\,dx, \int (ax+b)^n\,dx$</h1>
+      <p>次の不定積分を計算せよ。（ただし $C$ は積分定数とする）</p>
+    </header>
 
+    <div class="card">
+      <span class="badge">(1) 3乗根・$x^n$ の積分</span>
+      <p>$\displaystyle\int \sqrt[3]{x}\,dx$</p>
+      <button type="button" onclick="toggleKaisetsu('k1', this)">解説を見る</button>
+      <div id="k1" class="kaisetsu">
+        <p><strong>1. 指数で表す</strong><br />
+        $\sqrt[3]{x} = x^{\frac{1}{3}}$</p>
+        <p><strong>2. 積分する</strong><br />
+        $\displaystyle\int x^{\frac{1}{3}}\,dx = \dfrac{1}{\frac{1}{3}+1}x^{\frac{1}{3}+1} + C = \dfrac{3}{4}x^{\frac{4}{3}} + C$</p>
+        <p><strong>答：</strong> $\dfrac{3}{4}x^{\frac{4}{3}} + C$</p>
+        <div class="point">ポイント：根号は $\sqrt[n]{x^m} = x^{\frac{m}{n}}$ のように分数の指数に直してから公式に当てはめます。</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="badge">(2) 積と3乗根・指数法則</span>
+      <p>$\displaystyle\int x\sqrt[3]{x^2}\,dx$</p>
+      <button type="button" onclick="toggleKaisetsu('k2', this)">解説を見る</button>
+      <div id="k2" class="kaisetsu">
+        <p><strong>1. 1つの $x$ の累乗にまとめる</strong><br />
+        $x\sqrt[3]{x^2} = x^1 \cdot x^{\frac{2}{3}} = x^{1 + \frac{2}{3}} = x^{\frac{5}{3}}$</p>
+        <p><strong>2. 積分する</strong><br />
+        $\displaystyle\int x^{\frac{5}{3}}\,dx = \dfrac{1}{\frac{5}{3}+1}x^{\frac{5}{3}+1} + C = \dfrac{3}{8}x^{\frac{8}{3}} + C$</p>
+        <p><strong>答：</strong> $\dfrac{3}{8}x^{\frac{8}{3}} + C$</p>
+        <div class="point">ポイント：積の形はそのまま積分できないので、指数を足して $x^\alpha$ の形にまとめてから積分します。</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="badge">(3) 分母にルート・負の指数</span>
+      <p>$\displaystyle\int \dfrac{1}{\sqrt{x}}\,dx$</p>
+      <button type="button" onclick="toggleKaisetsu('k3', this)">解説を見る</button>
+      <div id="k3" class="kaisetsu">
+        <p><strong>1. 負の指数で表す</strong><br />
+        $\dfrac{1}{\sqrt{x}} = \dfrac{1}{x^{\frac{1}{2}}} = x^{-\frac{1}{2}}$</p>
+        <p><strong>2. 積分する</strong><br />
+        $\displaystyle\int x^{-\frac{1}{2}}\,dx = \dfrac{1}{-\frac{1}{2}+1}x^{-\frac{1}{2}+1} + C = 2x^{\frac{1}{2}} + C = 2\sqrt{x} + C$</p>
+        <p><strong>答：</strong> $2\sqrt{x} + C$</p>
+        <div class="point">ポイント：分母の $x^\alpha$ は $x^{-\alpha}$ に書き換えます。$\displaystyle\int \dfrac{dx}{\sqrt{x}} = 2\sqrt{x} + C$ は頻出なので結果も覚えておくと便利です。</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="badge">(4) 展開して項ごとに分ける</span>
+      <p>$\displaystyle\int \dfrac{(x - 3)(x + 2)}{\sqrt{x}}\,dx$</p>
+      <button type="button" onclick="toggleKaisetsu('k4', this)">解説を見る</button>
+      <div id="k4" class="kaisetsu">
+        <p><strong>1. 分子を展開し、各項を指数で表す</strong><br />
+        $\dfrac{(x - 3)(x + 2)}{\sqrt{x}} = \dfrac{x^2 - x - 6}{x^{\frac{1}{2}}} = x^{\frac{3}{2}} - x^{\frac{1}{2}} - 6x^{-\frac{1}{2}}$</p>
+        <p><strong>2. 項ごとに積分する</strong><br />
+        $\displaystyle\int \left(x^{\frac{3}{2}} - x^{\frac{1}{2}} - 6x^{-\frac{1}{2}}\right) dx = \dfrac{2}{5}x^{\frac{5}{2}} - \dfrac{2}{3}x^{\frac{3}{2}} - 12x^{\frac{1}{2}} + C$</p>
+        <p><strong>答：</strong> $\dfrac{2}{5}x^{\frac{5}{2}} - \dfrac{2}{3}x^{\frac{3}{2}} - 12x^{\frac{1}{2}} + C$</p>
+        <div class="point">ポイント：分数式は $\dfrac{A + B}{C} = \dfrac{A}{C} + \dfrac{B}{C}$ のように項ごとに分けてから積分します。</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="badge">(5) 分数式・$\log |x|$ の形</span>
+      <p>$\displaystyle\int \dfrac{x^2 + 2x + 3}{x^2}\,dx$</p>
+      <button type="button" onclick="toggleKaisetsu('k5', this)">解説を見る</button>
+      <div id="k5" class="kaisetsu">
+        <p><strong>1. 分数を各項に分ける</strong><br />
+        $\dfrac{x^2 + 2x + 3}{x^2} = 1 + \dfrac{2}{x} + 3x^{-2}$</p>
+        <p><strong>2. 項ごとに積分する</strong><br />
+        $\displaystyle\int \left(1 + \dfrac{2}{x} + 3x^{-2}\right) dx = x + 2\log|x| - \dfrac{3}{x} + C$</p>
+        <p><strong>答：</strong> $x + 2\log|x| - \dfrac{3}{x} + C$</p>
+        <div class="point">ポイント：$n = -1$（$\dfrac{1}{x}$ の項）だけは $\log|x|$ になります。絶対値 $|x|$ を忘れないようにしましょう。</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="badge">(6) $(ax+b)^n$ の積分</span>
+      <p>$\displaystyle\int (2x + 1)^9\,dx$</p>
+      <button type="button" onclick="toggleKaisetsu('k6', this)">解説を見る</button>
+      <div id="k6" class="kaisetsu">
+        <p><strong>1. 1次式の合成関数の積分公式を使う</strong><br />
+        $2x + 1$ を1つのかたまりとみて積分し、$x$ の係数 $2$ の逆数 $\dfrac{1}{2}$ をかけます。</p>
+        <p><strong>2. 計算をまとめる</strong><br />
+        $\displaystyle\int (2x + 1)^9\,dx = \dfrac{1}{2} \cdot \dfrac{1}{10}(2x + 1)^{10} + C = \dfrac{1}{20}(2x + 1)^{10} + C$</p>
+        <p><strong>答：</strong> $\dfrac{1}{20}(2x + 1)^{10} + C$</p>
+        <div class="point">ポイント：$\displaystyle\int (ax+b)^n\,dx = \dfrac{1}{a}\cdot\dfrac{1}{n+1}(ax+b)^{n+1} + C$（$n \neq -1$）。$x$ の係数 $a$ で割るのを忘れないのがコツです。</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="badge">(7) $\dfrac{1}{ax+b}$ の積分</span>
+      <p>$\displaystyle\int \dfrac{1}{2x - 1}\,dx$</p>
+      <button type="button" onclick="toggleKaisetsu('k7', this)">解説を見る</button>
+      <div id="k7" class="kaisetsu">
+        <p><strong>1. $\dfrac{1}{ax+b}$ の公式を使う</strong><br />
+        分母が1次式なので $\log|2x - 1|$ になり、$x$ の係数 $2$ の逆数 $\dfrac{1}{2}$ をかけます。</p>
+        <p><strong>2. 答えを書く</strong><br />
+        $\displaystyle\int \dfrac{1}{2x - 1}\,dx = \dfrac{1}{2}\log|2x - 1| + C$</p>
+        <p><strong>答：</strong> $\dfrac{1}{2}\log|2x - 1| + C$</p>
+        <div class="point">ポイント：$\displaystyle\int \dfrac{1}{ax+b}\,dx = \dfrac{1}{a}\log|ax+b| + C$。微分して元の式に戻るか確かめるとミスを防げます。</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="badge">(8) $(ax+b)^n$ の応用・負の係数</span>
+      <p>$\displaystyle\int \dfrac{1}{\sqrt{5 - x}}\,dx$</p>
+      <button type="button" onclick="toggleKaisetsu('k8', this)">解説を見る</button>
+      <div id="k8" class="kaisetsu">
+        <p><strong>1. $(5 - x)^{-\frac{1}{2}}$ の形にする</strong><br />
+        $\dfrac{1}{\sqrt{5 - x}} = (5 - x)^{-\frac{1}{2}}$</p>
+        <p><strong>2. 公式を当てはめる</strong><br />
+        $5 - x = -x + 5$ なので $x$ の係数は $-1$ です。<br />
+        $\displaystyle\int (5 - x)^{-\frac{1}{2}}\,dx = \dfrac{1}{-1} \cdot 2(5 - x)^{\frac{1}{2}} + C = -2\sqrt{5 - x} + C$</p>
+        <p><strong>答：</strong> $-2\sqrt{5 - x} + C$</p>
+        <div class="point">ポイント：$5 - x$ は $x$ の係数が $-1$ なので、$\dfrac{1}{-1} = -1$ をかけるのを忘れないようにしましょう。</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleKaisetsu(id, btn) {
+      const el = document.getElementById(id);
+      const isOpen = el.classList.toggle("open");
+      btn.textContent = isOpen ? "解説を隠す" : "解説を見る";
+    }
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>
