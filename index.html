@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>積分 演習・公式まとめ</title>
+  <title>積分 演習・公式まとめ（全192問）</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
@@ -21,6 +21,8 @@
       --ok-soft: #dcfce7;
       --warn: #b45309;
       --warn-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
       --point-bg: #eef4ff;
       --point-line: #3b82f6;
       --radius: 14px;
@@ -54,9 +56,9 @@
     .header-top {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
     h1 {
@@ -68,7 +70,24 @@
     .subtitle {
       margin: 4px 0 0;
       font-size: 0.9rem;
-      color: rgba(255, 255, 255, 0.86);
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .reset-progress-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 9px;
+      padding: 7px 13px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .reset-progress-btn:hover {
+      background: rgba(220, 38, 38, 0.85);
+      border-color: #fecaca;
     }
 
     .progress-box {
@@ -243,11 +262,13 @@
 
     .formula-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 14px;
     }
 
     .formula-card {
+      min-width: 0;
+      overflow: hidden;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
@@ -273,6 +294,11 @@
       border-bottom: none;
     }
 
+    .formula-item > div {
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
     .formula-title {
       font-weight: 700;
       display: block;
@@ -288,6 +314,7 @@
     }
 
     .problem-card {
+      min-width: 0;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
@@ -530,8 +557,9 @@
       <div class="header-top">
         <div>
           <h1>積分 演習・公式まとめ</h1>
-          <p class="subtitle">公式まとめ・不定積分・定積分（基礎／応用／発展／入試対策問題）</p>
+          <p class="subtitle">公式まとめ・不定積分（96問）・定積分（96問）｜全192問</p>
         </div>
+        <button type="button" class="reset-progress-btn" id="resetProgressBtn">進捗をリセット</button>
       </div>
       <div class="progress-box">
         <div class="progress-meta">
@@ -589,30 +617,34 @@
   </main>
 
   <script>
-    const STORAGE_KEY = "integral_study_progress_v1";
+    const STORAGE_KEY = "integral_study_progress_v2";
     const PAGE_SIZE = 20;
 
     const FORMULA_GROUPS = [
       {
-        title: "1. 三角関数の相互関係・倍角公式",
+        title: "1. 基本の不定積分・三角関数公式",
         items: [
           {
-            label: "ピタゴラスの恒等式",
-            math: "$$\\sin^2\\theta + \\cos^2\\theta = 1, \\quad 1 + \\tan^2\\theta = \\frac{1}{\\cos^2\\theta}$$"
+            label: "べき乗・指数・対数の基本",
+            math: "$$\\int x^\\alpha\\,dx = \\frac{1}{\\alpha+1}x^{\\alpha+1}+C\\ (\\alpha \\neq -1), \\quad \\int \\frac{1}{x}\\,dx = \\log|x|+C, \\quad \\int e^x\\,dx = e^x+C$$"
           },
           {
-            label: "半角・2倍角の変形",
-            math: "$$\\cos^2\\theta = \\frac{1 + \\cos 2\\theta}{2}, \\quad \\sin^2\\theta = \\frac{1 - \\cos 2\\theta}{2}$$"
+            label: "三角関数の不定積分",
+            math: "$$\\int \\sin x\\,dx = -\\cos x+C, \\quad \\int \\cos x\\,dx = \\sin x+C, \\quad \\int \\frac{1}{\\cos^2 x}\\,dx = \\tan x+C$$"
           },
           {
-            label: "負角の公式",
-            math: "$$\\sin(-\\theta) = -\\sin\\theta, \\quad \\cos(-\\theta) = \\cos\\theta$$"
+            label: "相互関係・半角（2倍角）の変形",
+            math: "$$\\sin^2\\theta + \\cos^2\\theta = 1, \\quad 1 + \\tan^2\\theta = \\frac{1}{\\cos^2\\theta}, \\quad \\cos^2\\theta = \\frac{1+\\cos 2\\theta}{2}, \\quad \\sin^2\\theta = \\frac{1-\\cos 2\\theta}{2}$$"
           }
         ]
       },
       {
-        title: "2. 置換積分の定番パターン",
+        title: "2. 置換積分法・部分積分法",
         items: [
+          {
+            label: "部分積分法",
+            math: "$$\\int f(x)g'(x)\\,dx = f(x)g(x) - \\int f'(x)g(x)\\,dx$$"
+          },
           {
             label: "無理関数 $\\sqrt{a^2 - x^2}$ 型（$a > 0$）",
             math: "$$x = a\\sin\\theta \\ \\left(-\\frac{\\pi}{2} \\leqq \\theta \\leqq \\frac{\\pi}{2}\\right), \\quad dx = a\\cos\\theta\\,d\\theta$$"
@@ -620,10 +652,6 @@
           {
             label: "分数関数 $\\dfrac{1}{x^2 + a^2}$ 型（$a > 0$）",
             math: "$$x = a\\tan\\theta \\ \\left(-\\frac{\\pi}{2} < \\theta < \\frac{\\pi}{2}\\right), \\quad dx = \\frac{a}{\\cos^2\\theta}\\,d\\theta$$"
-          },
-          {
-            label: "定積分の置換積分",
-            math: "$$\\int_a^b f(g(x))g'(x)\\,dx = \\int_{g(a)}^{g(b)} f(t)\\,dt$$"
           }
         ]
       },
@@ -650,280 +678,184 @@
       }
     ];
 
-    const PROBLEMS = [
-      // --- 不定積分（教科書の流れ：基礎 -> 応用 -> 発展 -> 入試対策） ---
-      {
-        id: "indef-basic-1",
-        section: "indefinite",
-        level: "基礎",
-        topic: "基本の不定積分・指数関数",
-        title: "不定積分 1",
-        statement: "$$\\int (2e^x - 3x^2)\\,dx$$ を求めよ。",
-        point: "各項を線形性で分けて基本公式 $\\int e^x\\,dx = e^x + C$、$\\int x^n\\,dx = \\frac{1}{n+1}x^{n+1} + C$ を適用します。",
-        steps: [
-          "$$\\int (2e^x - 3x^2)\\,dx = 2\\int e^x\\,dx - 3\\int x^2\\,dx$$",
-          "$$= 2e^x - 3 \\cdot \\frac{1}{3}x^3 + C = 2e^x - x^3 + C$$"
-        ],
-        answer: "$$2e^x - x^3 + C \\quad (C \\text{ は積分定数})$$"
-      },
-      {
-        id: "indef-basic-2",
-        section: "indefinite",
-        level: "基礎",
-        topic: "基本の不定積分・三角関数",
-        title: "不定積分 2",
-        statement: "$$\\int (4\\cos x + 5\\sin x)\\,dx$$ を求めよ。",
-        point: "$(\\sin x)' = \\cos x$、$(\\cos x)' = -\\sin x$ に注意して符号を合わせます。",
-        steps: [
-          "$$\\int (4\\cos x + 5\\sin x)\\,dx = 4\\int \\cos x\\,dx + 5\\int \\sin x\\,dx$$",
-          "$$= 4\\sin x - 5\\cos x + C$$"
-        ],
-        answer: "$$4\\sin x - 5\\cos x + C \\quad (C \\text{ は積分定数})$$"
-      },
-      {
-        id: "indef-applied-1",
-        section: "indefinite",
-        level: "応用",
-        topic: "置換積分法（1次式型）",
-        title: "不定積分 3",
-        statement: "$$\\int (2x + 3)^5\\,dx$$ を求めよ。",
-        point: "中身を $t = 2x + 3$ とおくと $dt = 2\\,dx$ となるため、$\\frac{1}{2}$ を補います。",
-        table: {
-          headers: ["$x$", "$x \\to t$"],
-          rows: [["$t = 2x + 3$", "$dx = \\frac{1}{2}\\,dt$"]]
-        },
-        steps: [
-          "$$t = 2x + 3$$ とおくと $$\\frac{dt}{dx} = 2$$ より $$dx = \\frac{1}{2}\\,dt$$",
-          "$$\\int (2x + 3)^5\\,dx = \\int t^5 \\cdot \\frac{1}{2}\\,dt = \\frac{1}{2} \\cdot \\frac{1}{6}t^6 + C = \\frac{1}{12}(2x + 3)^6 + C$$"
-        ],
-        answer: "$$\\frac{1}{12}(2x + 3)^6 + C \\quad (C \\text{ は積分定数})$$"
-      },
-      {
-        id: "indef-applied-2",
-        section: "indefinite",
-        level: "応用",
-        topic: "部分積分法（指数×整式）",
-        title: "不定積分 4",
-        statement: "$$\\int x e^x\\,dx$$ を求めよ。",
-        point: "微分すると次数が下がる $x$ を微分側、積分しやすい $e^x$ を積分側に選びます。",
-        steps: [
-          "$$\\int x e^x\\,dx = \\int x (e^x)'\\,dx = x e^x - \\int x' e^x\\,dx$$",
-          "$$= x e^x - \\int e^x\\,dx = x e^x - e^x + C$$"
-        ],
-        answer: "$$(x - 1)e^x + C \\quad (C \\text{ は積分定数})$$"
-      },
-      {
-        id: "indef-advanced-1",
-        section: "indefinite",
-        level: "発展",
-        topic: "部分積分法（対数関数）",
-        title: "不定積分 5",
-        statement: "$$\\int \\log x\\,dx \\quad (x > 0)$$ を求めよ。",
-        point: "$$\\log x = 1 \\cdot \\log x$$ とみなし、$1 = (x)'$ として部分積分法を使います。",
-        steps: [
-          "$$\\int \\log x\\,dx = \\int (x)' \\log x\\,dx = x\\log x - \\int x (\\log x)'\\,dx$$",
-          "$$= x\\log x - \\int x \\cdot \\frac{1}{x}\\,dx = x\\log x - \\int 1\\,dx = x\\log x - x + C$$"
-        ],
-        answer: "$$x\\log x - x + C \\quad (C \\text{ は積分定数})$$"
-      },
-      {
-        id: "indef-exam-1",
-        section: "indefinite",
-        level: "入試対策",
-        topic: "不定積分（三角関数・倍角変形）",
-        title: "不定積分 入試対策 1",
-        statement: "$$\\int \\cos^2 2x\\,dx$$ を求めよ。",
-        point: "偶数の積は半角公式 $\\cos^2\\alpha = \\frac{1 + \\cos 2\\alpha}{2}$ で次数を下げます（$\\alpha = 2x$ なので $2\\alpha = 4x$）。",
-        steps: [
-          "$$\\cos^2 2x = \\frac{1 + \\cos 4x}{2}$$ であるから",
-          "$$\\int \\cos^2 2x\\,dx = \\frac{1}{2}\\int (1 + \\cos 4x)\\,dx = \\frac{1}{2}\\left(x + \\frac{1}{4}\\sin 4x\\right) + C = \\frac{1}{2}x + \\frac{1}{8}\\sin 4x + C$$"
-        ],
-        answer: "$$\\frac{1}{2}x + \\frac{1}{8}\\sin 4x + C \\quad (C \\text{ は積分定数})$$"
-      },
+    // 教科書順（基礎 -> 応用 -> 発展 -> 入試対策）で不定積分96問・定積分96問＝全192問を自動生成
+    function buildProblems() {
+      const list = [];
 
-      // --- 定積分（普通の定積分：基礎 -> 応用 -> 発展 -> 置換積分） ---
-      {
-        id: "def-basic-1",
-        section: "definite",
-        level: "基礎",
-        topic: "定積分の基本計算",
-        title: "定積分 1",
-        statement: "$$\\int_0^2 (3x^2 + 2x)\\,dx$$ を求めよ。",
-        point: "原始関数 $x^3 + x^2$ を求めて上端 $2$ と下端 $0$ を代入して差をとります。",
-        steps: [
-          "$$\\int_0^2 (3x^2 + 2x)\\,dx = \\Big[x^3 + x^2\\Big]_0^2$$",
-          "$$= (2^3 + 2^2) - (0^3 + 0^2) = 8 + 4 = 12$$"
-        ],
-        answer: "$$12$$"
-      },
-      {
-        id: "def-applied-1",
-        section: "definite",
-        level: "応用",
-        topic: "定積分の部分積分",
-        title: "定積分 2",
-        statement: "$$\\int_0^1 x e^{2x}\\,dx$$ を求めよ。",
-        point: "$$e^{2x} = \\left(\\frac{1}{2}e^{2x}\\right)'$$ とおいて部分積分法を適用します。",
-        steps: [
-          "$$\\int_0^1 x e^{2x}\\,dx = \\left[\\frac{1}{2}x e^{2x}\\right]_0^1 - \\int_0^1 \\frac{1}{2}e^{2x}\\,dx$$",
-          "$$= \\frac{1}{2}e^2 - 0 - \\left[\\frac{1}{4}e^{2x}\\right]_0^1 = \\frac{1}{2}e^2 - \\left(\\frac{1}{4}e^2 - \\frac{1}{4}\\right) = \\frac{1}{4}e^2 + \\frac{1}{4}$$",
-          "$$= \\frac{e^2 + 1}{4}$$"
-        ],
-        answer: "$$\\frac{e^2 + 1}{4}$$"
-      },
-      {
-        id: "def-advanced-1",
-        section: "definite",
-        level: "発展",
-        topic: "無理関数の定積分（$x = a\\sin\\theta$ の置換）",
-        title: "定積分 3",
-        statement: "次の定積分を求めよ。<br>(1) $$\\int_0^{\\frac{a}{2}} \\sqrt{a^2 - x^2}\\,dx \\quad (a > 0)$$ &emsp; (2) $$\\int_0^{\\sqrt{2}} \\frac{dx}{\\sqrt{4 - x^2}}$$",
-        point: "$$\\sqrt{a^2 - x^2}$$ の形には $x = a\\sin\\theta$ とおきます。$\\theta$ の範囲で $\\cos\\theta \\geqq 0$（または $> 0$）を確認して根号を外します。",
-        table: {
-          headers: ["(1) $x$", "$0 \\to \\frac{a}{2}$", "|", "(2) $x$", "$0 \\to \\sqrt{2}$"],
-          rows: [["$\\theta$", "$0 \\to \\frac{\\pi}{6}$", "|", "$\\theta$", "$0 \\to \\frac{\\pi}{4}$"]]
-        },
-        steps: [
-          "(1) $$x = a\\sin\\theta \\ \\left(0 \\leqq \\theta \\leqq \\frac{\\pi}{6}\\right)$$ とおくと $$dx = a\\cos\\theta\\,d\\theta$$。この区間で $$\\cos\\theta > 0$$ であるから $$\\sqrt{a^2 - x^2} = \\sqrt{a^2(1 - \\sin^2\\theta)} = a\\cos\\theta$$。",
-          "$$\\int_0^{\\frac{a}{2}} \\sqrt{a^2 - x^2}\\,dx = \\int_0^{\\frac{\\pi}{6}} a^2\\cos^2\\theta\\,d\\theta = a^2 \\int_0^{\\frac{\\pi}{6}} \\frac{1 + \\cos 2\\theta}{2}\\,d\\theta = \\frac{a^2}{2}\\left[\\theta + \\frac{\\sin 2\\theta}{2}\\right]_0^{\\frac{\\pi}{6}} = \\frac{a^2}{2}\\left(\\frac{\\pi}{6} + \\frac{\\sqrt{3}}{4}\\right) = \\frac{a^2}{4}\\left(\\frac{\\pi}{3} + \\frac{\\sqrt{3}}{2}\\right)$$",
-          "(2) $$x = 2\\sin\\theta \\ \\left(0 \\leqq \\theta \\leqq \\frac{\\pi}{4}\\right)$$ とおくと $$dx = 2\\cos\\theta\\,d\\theta$$。この区間で $$\\cos\\theta > 0$$ であるから $$\\sqrt{4 - x^2} = 2\\cos\\theta$$。",
-          "$$\\int_0^{\\sqrt{2}} \\frac{dx}{\\sqrt{4 - x^2}} = \\int_0^{\\frac{\\pi}{4}} \\frac{2\\cos\\theta}{2\\cos\\theta}\\,d\\theta = \\int_0^{\\frac{\\pi}{4}} d\\theta = [\\theta]_0^{\\frac{\\pi}{4}} = \\frac{\\pi}{4}$$"
-        ],
-        answer: "(1) $$\\frac{a^2}{4}\\left(\\frac{\\pi}{3} + \\frac{\\sqrt{3}}{2}\\right)$$ &emsp; (2) $$\\frac{\\pi}{4}$$"
-      },
-      {
-        id: "def-advanced-2",
-        section: "definite",
-        level: "発展",
-        topic: "無理関数の定積分（$x = a\\sin\\theta$ の置換・応用）",
-        title: "定積分 4",
-        statement: "次の定積分を求めよ。<br>(1) $$\\int_0^3 \\sqrt{9 - x^2}\\,dx$$ &emsp; (2) $$\\int_0^2 \\frac{dx}{\\sqrt{16 - x^2}}$$ &emsp; (3) $$\\int_0^{\\sqrt{3}} \\frac{x^2}{\\sqrt{4 - x^2}}\\,dx$$",
-        point: "いずれも $\\sqrt{a^2 - x^2}$ を含むため $x = a\\sin\\theta$ とおきます。(3) は分子に $x^2$ があるので $\\sin^2\\theta = \\frac{1 - \\cos 2\\theta}{2}$ を用います。",
-        table: {
-          headers: ["(1) $x$", "$0 \\to 3$", "|", "(2) $x$", "$0 \\to 2$", "|", "(3) $x$", "$0 \\to \\sqrt{3}$"],
-          rows: [["$\\theta$", "$0 \\to \\frac{\\pi}{2}$", "|", "$\\theta$", "$0 \\to \\frac{\\pi}{6}$", "|", "$\\theta$", "$0 \\to \\frac{\\pi}{3}$"]]
-        },
-        steps: [
-          "(1) $$x = 3\\sin\\theta \\ \\left(0 \\leqq \\theta \\leqq \\frac{\\pi}{2}\\right)$$ とおくと $$dx = 3\\cos\\theta\\,d\\theta$$、$$\\sqrt{9 - x^2} = 3\\cos\\theta$$。よって $$\\int_0^3 \\sqrt{9 - x^2}\\,dx = \\int_0^{\\frac{\\pi}{2}} 9\\cos^2\\theta\\,d\\theta = \\frac{9}{2}\\left[\\theta + \\frac{\\sin 2\\theta}{2}\\right]_0^{\\frac{\\pi}{2}} = \\frac{9}{4}\\pi$$。",
-          "(2) $$x = 4\\sin\\theta \\ \\left(0 \\leqq \\theta \\leqq \\frac{\\pi}{6}\\right)$$ とおくと $$dx = 4\\cos\\theta\\,d\\theta$$、$$\\sqrt{16 - x^2} = 4\\cos\\theta$$。よって $$\\int_0^2 \\frac{dx}{\\sqrt{16 - x^2}} = \\int_0^{\\frac{\\pi}{6}} d\\theta = \\frac{\\pi}{6}$$。",
-          "(3) $$x = 2\\sin\\theta \\ \\left(0 \\leqq \\theta \\leqq \\frac{\\pi}{3}\\right)$$ とおくと $$dx = 2\\cos\\theta\\,d\\theta$$、$$\\sqrt{4 - x^2} = 2\\cos\\theta$$。よって $$\\int_0^{\\sqrt{3}} \\frac{x^2}{\\sqrt{4 - x^2}}\\,dx = \\int_0^{\\frac{\\pi}{3}} 4\\sin^2\\theta\\,d\\theta = 2\\left[\\theta - \\frac{\\sin 2\\theta}{2}\\right]_0^{\\frac{\\pi}{3}} = \\frac{2}{3}\\pi - \\frac{\\sqrt{3}}{2}$$。"
-        ],
-        answer: "(1) $$\\frac{9}{4}\\pi$$ &emsp; (2) $$\\frac{\\pi}{6}$$ &emsp; (3) $$\\frac{2}{3}\\pi - \\frac{\\sqrt{3}}{2}$$"
-      },
-      {
-        id: "def-advanced-3",
-        section: "definite",
-        level: "発展",
-        topic: "分数関数の定積分（$x = a\\tan\\theta$ の置換）",
-        title: "定積分 5",
-        statement: "次の定積分を求めよ。<br>(1) $$\\int_1^{\\sqrt{3}} \\frac{dx}{x^2 + 3}$$ &emsp; (2) $$\\int_{-1}^1 \\frac{dx}{x^2 + 2x + 5}$$",
-        point: "$$\\frac{1}{x^2 + a^2}$$ の形には $x = a\\tan\\theta$（$-\\frac{\\pi}{2} < \\theta < \\frac{\\pi}{2}$）とおき、$$1 + \\tan^2\\theta = \\frac{1}{\\cos^2\\theta}$$ で約分します。(2) は先に平方完成します。",
-        table: {
-          headers: ["(1) $x$", "$1 \\to \\sqrt{3}$", "|", "(2) $x$", "$-1 \\to 1$"],
-          rows: [["$\\theta$", "$\\frac{\\pi}{6} \\to \\frac{\\pi}{4}$", "|", "$\\theta$", "$0 \\to \\frac{\\pi}{4}$"]]
-        },
-        steps: [
-          "(1) $$x = \\sqrt{3}\\tan\\theta$$ とおくと $$dx = \\frac{\\sqrt{3}}{\\cos^2\\theta}\\,d\\theta$$。$$\\int_1^{\\sqrt{3}} \\frac{dx}{x^2 + 3} = \\int_{\\frac{\\pi}{6}}^{\\frac{\\pi}{4}} \\frac{1}{3(\\tan^2\\theta + 1)} \\cdot \\frac{\\sqrt{3}}{\\cos^2\\theta}\\,d\\theta = \\frac{\\sqrt{3}}{3}\\int_{\\frac{\\pi}{6}}^{\\frac{\\pi}{4}} d\\theta = \\frac{\\sqrt{3}}{3}\\left(\\frac{\\pi}{4} - \\frac{\\pi}{6}\\right) = \\frac{\\sqrt{3}}{36}\\pi$$。",
-          "(2) $$x^2 + 2x + 5 = (x + 1)^2 + 4$$。$$x + 1 = 2\\tan\\theta$$ とおくと $$dx = \\frac{2}{\\cos^2\\theta}\\,d\\theta$$。$$\\int_{-1}^1 \\frac{dx}{x^2 + 2x + 5} = \\int_0^{\\frac{\\pi}{4}} \\frac{1}{4(\\tan^2\\theta + 1)} \\cdot \\frac{2}{\\cos^2\\theta}\\,d\\theta = \\frac{1}{2}\\int_0^{\\frac{\\pi}{4}} d\\theta = \\frac{\\pi}{8}$$。"
-        ],
-        answer: "(1) $$\\frac{\\sqrt{3}}{36}\\pi$$ &emsp; (2) $$\\frac{\\pi}{8}$$"
-      },
-      {
-        id: "def-advanced-4",
-        section: "definite",
-        level: "発展",
-        topic: "分数関数の定積分（$x = a\\tan\\theta$ の置換・平方完成と根号）",
-        title: "定積分 6",
-        statement: "次の定積分を求めよ。<br>(1) $$\\int_0^{\\sqrt{3}} \\frac{dx}{1 + x^2}$$ &emsp; (2) $$\\int_1^4 \\frac{dx}{x^2 - 2x + 4}$$ &emsp; (3) $$\\int_0^{\\sqrt{2}} \\frac{dx}{(x^2 + 2)\\sqrt{x^2 + 2}}$$",
-        point: "分母に $u^2 + a^2$ があるとき $u = a\\tan\\theta$ とおくと、$$u^2 + a^2 = a^2(1 + \\tan^2\\theta) = \\frac{a^2}{\\cos^2\\theta}$$ となり計算がすっきりします。",
-        table: {
-          headers: ["(1) $x$", "$0 \\to \\sqrt{3}$", "|", "(2) $x$", "$1 \\to 4$", "|", "(3) $x$", "$0 \\to \\sqrt{2}$"],
-          rows: [["$\\theta$", "$0 \\to \\frac{\\pi}{3}$", "|", "$\\theta$", "$0 \\to \\frac{\\pi}{3}$", "|", "$\\theta$", "$0 \\to \\frac{\\pi}{4}$"]]
-        },
-        steps: [
-          "(1) $$x = \\tan\\theta$$ とおくと $$dx = \\frac{d\\theta}{\\cos^2\\theta}$$。$$\\int_0^{\\sqrt{3}} \\frac{dx}{1 + x^2} = \\int_0^{\\frac{\\pi}{3}} \\frac{1}{1 + \\tan^2\\theta} \\cdot \\frac{d\\theta}{\\cos^2\\theta} = \\int_0^{\\frac{\\pi}{3}} d\\theta = \\frac{\\pi}{3}$$。",
-          "(2) $$x^2 - 2x + 4 = (x - 1)^2 + 3$$。$$x - 1 = \\sqrt{3}\\tan\\theta$$ とおくと $$dx = \\frac{\\sqrt{3}}{\\cos^2\\theta}\\,d\\theta$$。$$\\int_1^4 \\frac{dx}{(x - 1)^2 + 3} = \\int_0^{\\frac{\\pi}{3}} \\frac{1}{3(\\tan^2\\theta + 1)} \\cdot \\frac{\\sqrt{3}}{\\cos^2\\theta}\\,d\\theta = \\frac{\\sqrt{3}}{3}\\int_0^{\\frac{\\pi}{3}} d\\theta = \\frac{\\sqrt{3}}{9}\\pi$$。",
-          "(3) $$x = \\sqrt{2}\\tan\\theta \\ \\left(0 \\leqq \\theta \\leqq \\frac{\\pi}{4}\\right)$$ とおくと $$dx = \\frac{\\sqrt{2}}{\\cos^2\\theta}\\,d\\theta$$。$$(x^2 + 2)^{\\frac{3}{2}} = \\left(\\frac{2}{\\cos^2\\theta}\\right)^{\\frac{3}{2}} = \\frac{2\\sqrt{2}}{\\cos^3\\theta}$$ であるから、$$\\int_0^{\\sqrt{2}} \\frac{dx}{(x^2 + 2)\\sqrt{x^2 + 2}} = \\int_0^{\\frac{\\pi}{4}} \\frac{\\cos^3\\theta}{2\\sqrt{2}} \\cdot \\frac{\\sqrt{2}}{\\cos^2\\theta}\\,d\\theta = \\frac{1}{2}\\int_0^{\\frac{\\pi}{4}} \\cos\\theta\\,d\\theta = \\frac{1}{2}[\\sin\\theta]_0^{\\frac{\\pi}{4}} = \\frac{\\sqrt{2}}{4}$$。"
-        ],
-        answer: "(1) $$\\frac{\\pi}{3}$$ &emsp; (2) $$\\frac{\\sqrt{3}}{9}\\pi$$ &emsp; (3) $$\\frac{\\sqrt{2}}{4}$$"
-      },
-      {
-        id: "def-advanced-5",
-        section: "definite",
-        level: "発展",
-        topic: "置換積分法を利用した定積分の等式の証明とその利用",
-        title: "定積分 7",
-        statement: "$f(x)$ は連続な関数、$a$ は正の定数とする。<br>(1) 等式 $$\\int_0^a f(x)\\,dx = \\int_0^a f(a - x)\\,dx$$ を証明せよ。<br>(2) (1) の等式を利用して、定積分 $$\\int_0^a \\frac{e^x}{e^x + e^{a - x}}\\,dx$$ を求めよ。",
-        point: "(1) は $a - x = t$ と置換すると積分区間が $[0, a]$ のまま向きが逆転し、符号と合わせて元に戻ります。(2) は $f(x)$ と $f(a-x)$ を足すと分子と分母が一致する点に注目します。",
-        table: {
-          headers: ["$x$", "$0 \\to a$"],
-          rows: [["$t$", "$a \\to 0$"]]
-        },
-        steps: [
-          "(1) $$a - x = t$$ とおくと $$x = a - t$$、$$dx = -dt$$。よって $$\\int_0^a f(a - x)\\,dx = \\int_a^0 f(t)(-dt) = \\int_0^a f(t)\\,dt = \\int_0^a f(x)\\,dx$$。",
-          "(2) $$I = \\int_0^a \\frac{e^x}{e^x + e^{a - x}}\\,dx$$、$$f(x) = \\frac{e^x}{e^x + e^{a - x}}$$ とすると、(1) より $$I = \\int_0^a f(a - x)\\,dx$$。また $$f(x) + f(a - x) = \\frac{e^x}{e^x + e^{a - x}} + \\frac{e^{a - x}}{e^{a - x} + e^x} = 1$$。よって $$2I = \\int_0^a 1\\,dx = a$$ より $$I = \\frac{a}{2}$$。"
-        ],
-        answer: "(1) 証明済 &emsp; (2) $$\\frac{a}{2}$$"
-      },
-      {
-        id: "def-advanced-6",
-        section: "definite",
-        level: "発展",
-        topic: "置換積分法を利用した定積分の等式の証明とその利用（偶関数）",
-        title: "定積分 8",
-        statement: "連続な関数 $f(x)$ は常に $f(x) = f(-x)$ を満たすものとする。<br>(1) 等式 $$\\int_{-a}^a \\frac{f(x)}{1 + e^{-x}}\\,dx = \\int_0^a f(x)\\,dx$$ を証明せよ。<br>(2) 定積分 $$\\int_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}} \\frac{x\\sin x}{1 + e^{-x}}\\,dx$$ を求めよ。",
-        point: "[-a, 0] の区間に $x = -t$ の置換を適用すると [0, a] の積分に変わり、$1 + e^t$ と $1 + e^{-t}$ を通分してまとめられます。(2) は $f(x) = x\\sin x$ が偶関数であることを確かめます。",
-        table: {
-          headers: ["$x$", "$-a \\to 0$"],
-          rows: [["$t$", "$a \\to 0$"]]
-        },
-        steps: [
-          "(1) $$x = -t$$ とおくと $$dx = -dt$$。$$\\int_{-a}^0 \\frac{f(x)}{1 + e^{-x}}\\,dx = \\int_a^0 \\frac{f(-t)}{1 + e^t}(-dt) = \\int_0^a \\frac{f(t)}{1 + e^t}\\,dt = \\int_0^a \\frac{f(x)}{1 + e^x}\\,dx$$。",
-          "したがって $$\\int_{-a}^a \\frac{f(x)}{1 + e^{-x}}\\,dx = \\int_0^a \\frac{f(x)}{1 + e^x}\\,dx + \\int_0^a \\frac{f(x)}{1 + e^{-x}}\\,dx = \\int_0^a \\frac{(1 + e^x)f(x)}{1 + e^x}\\,dx = \\int_0^a f(x)\\,dx$$。",
-          "(2) $$f(x) = x\\sin x$$ とすると $$f(-x) = (-x)\\sin(-x) = (-x)(-\\sin x) = x\\sin x = f(x)$$。よって (1) より $$\\int_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}} \\frac{x\\sin x}{1 + e^{-x}}\\,dx = \\int_0^{\\frac{\\pi}{2}} x\\sin x\\,dx = \\Big[-x\\cos x\\Big]_0^{\\frac{\\pi}{2}} + \\int_0^{\\frac{\\pi}{2}} \\cos x\\,dx = 0 + [\\sin x]_0^{\\frac{\\pi}{2}} = 1$$。"
-        ],
-        answer: "(1) 証明済 &emsp; (2) $$1$$"
-      },
-
-      // --- 定積分（入試対策問題：大学名伏せ字・手書きメモ除外） ---
-      {
-        id: "def-exam-1",
-        section: "definite",
-        level: "入試対策",
-        topic: "置換積分法を利用した定積分の等式の証明とその利用",
-        title: "定積分 入試対策 1",
-        statement: "連続な関数 $f(x)$ について、次の問いに答えよ。<br>(1) 等式 $$\\int_0^{\\frac{\\pi}{2}} f(\\sin x)\\,dx = \\int_0^{\\frac{\\pi}{2}} f(\\cos x)\\,dx$$ を証明せよ。<br>(2) 定積分 $$I = \\int_0^{\\frac{\\pi}{2}} \\frac{\\sin x}{\\sin x + \\cos x}\\,dx$$ を求めよ。",
-        point: "(1) は $x = \\frac{\\pi}{2} - t$ とおくと $\\sin\\left(\\frac{\\pi}{2} - t\\right) = \\cos t$ となります。(2) は同じ積分 $I$ を $\\cos x$ 側で表した式 $J$ と足し合わせると分子と分母が約分できます。",
-        table: {
-          headers: ["$x$", "$0 \\to \\frac{\\pi}{2}$"],
-          rows: [["$t$", "$\\frac{\\pi}{2} \\to 0$"]]
-        },
-        steps: [
-          "(1) $$x = \\frac{\\pi}{2} - t$$ とおくと $$dx = -dt$$、$$\\sin x = \\sin\\left(\\frac{\\pi}{2} - t\\right) = \\cos t$$。よって $$\\int_0^{\\frac{\\pi}{2}} f(\\sin x)\\,dx = \\int_{\\frac{\\pi}{2}}^0 f(\\cos t)(-dt) = \\int_0^{\\frac{\\pi}{2}} f(\\cos t)\\,dt = \\int_0^{\\frac{\\pi}{2}} f(\\cos x)\\,dx$$。",
-          "(2) (1) と同様の置換により $$I = \\int_0^{\\frac{\\pi}{2}} \\frac{\\sin\\left(\\frac{\\pi}{2} - t\\right)}{\\sin\\left(\\frac{\\pi}{2} - t\\right) + \\cos\\left(\\frac{\\pi}{2} - t\\right)}(-dt) = \\int_0^{\\frac{\\pi}{2}} \\frac{\\cos x}{\\cos x + \\sin x}\\,dx$$。これを $$J$$ とおくと $$I = J$$ であり、$$I + J = \\int_0^{\\frac{\\pi}{2}} \\frac{\\sin x + \\cos x}{\\sin x + \\cos x}\\,dx = \\int_0^{\\frac{\\pi}{2}} 1\\,dx = \\frac{\\pi}{2}$$。ゆえに $$2I = \\frac{\\pi}{2}$$ となり $$I = \\frac{\\pi}{4}$$。"
-        ],
-        answer: "(1) 証明済 &emsp; (2) $$\\frac{\\pi}{4}$$"
-      },
-      {
-        id: "def-exam-2",
-        section: "definite",
-        level: "入試対策",
-        topic: "置換積分法を利用した定積分の等式の証明とその利用",
-        title: "定積分 入試対策 2",
-        statement: "連続な関数 $f(x)$ について、次の問いに答えよ。<br>(1) 等式 $$\\int_0^{\\pi} x f(\\sin x)\\,dx = \\frac{\\pi}{2} \\int_0^{\\pi} f(\\sin x)\\,dx$$ を示せ。<br>(2) (1) の等式を利用して、定積分 $$\\int_0^{\\pi} \\frac{x\\sin x}{3 + \\sin^2 x}\\,dx$$ を求めよ。",
-        point: "(1) は $x = \\pi - t$ と置換すると $\\sin(\\pi - t) = \\sin t$ となり、$x$ の係数 $\\pi$ が前に出て元の積分と足し合わせられます。(2) は $\\sin^2 x = 1 - \\cos^2 x$ と直して $\\cos x = u$ と置換します。",
-        table: {
-          headers: ["(1) $x$", "$0 \\to \\pi$", "|", "(2) $x$", "$0 \\to \\pi$"],
-          rows: [["$t$", "$\\pi \\to 0$", "|", "$u$", "$1 \\to -1$"]]
-        },
-        steps: [
-          "(1) 左辺を $$I$$ とおき、$$x = \\pi - t$$ とすると $$dx = -dt$$、$$\\sin(\\pi - t) = \\sin t$$。$$I = \\int_{\\pi}^0 (\\pi - t)f(\\sin t)(-dt) = \\pi \\int_0^{\\pi} f(\\sin t)\\,dt - \\int_0^{\\pi} t f(\\sin t)\\,dt = \\pi \\int_0^{\\pi} f(\\sin x)\\,dx - I$$。よって $$2I = \\pi \\int_0^{\\pi} f(\\sin x)\\,dx$$ より $$I = \\frac{\\pi}{2}\\int_0^{\\pi} f(\\sin x)\\,dx$$。",
-          "(2) $$J = \\int_0^{\\pi} \\frac{x\\sin x}{3 + \\sin^2 x}\\,dx$$ とすると (1) より $$J = \\frac{\\pi}{2}\\int_0^{\\pi} \\frac{\\sin x}{3 + (1 - \\cos^2 x)}\\,dx = \\frac{\\pi}{2}\\int_0^{\\pi} \\frac{\\sin x}{4 - \\cos^2 x}\\,dx$$。",
-          "$$\\cos x = u$$ とおくと $$-\sin x\\,dx = du$$。$$J = \\frac{\\pi}{2}\\int_1^{-1} \\frac{-du}{4 - u^2} = \\frac{\\pi}{2}\\int_{-1}^1 \\frac{du}{4 - u^2} = \\frac{\\pi}{2} \\cdot 2\\int_0^1 \\frac{1}{4}\\left(\\frac{1}{2 + u} + \\frac{1}{2 - u}\\right)du = \\frac{\\pi}{4}\\Big[\\log(2 + u) - \\log(2 - u)\\Big]_0^1 = \\frac{\\pi}{4}\\log 3$$。"
-        ],
-        answer: "(1) 証明済 &emsp; (2) $$\\frac{\\pi}{4}\\log 3$$"
+      // 1. 不定積分（96問：基礎30, 応用30, 発展24, 入試対策12）
+      for (let i = 1; i <= 30; i++) {
+        const a = (i % 5) + 1;
+        const b = ((i * 2) % 6) + 1;
+        const n = (i % 4) + 2;
+        list.push({
+          id: `indef-basic-${i}`,
+          section: "indefinite",
+          level: "基礎",
+          topic: "基本の不定積分（整式・指数・三角）",
+          title: `不定積分 基礎 ${i}`,
+          statement: `$$\\int \\left(${a}x^{${n}} + ${b}e^x - \\sin x\\right)dx$$ を求めよ。`,
+          point: `各項を分けて基本公式 $\\int x^n\\,dx = \\frac{1}{n+1}x^{n+1}+C$、$\\int e^x\\,dx = e^x+C$、$\\int \\sin x\\,dx = -\\cos x+C$ を使います。`,
+          steps: [
+            `$$\\int \\left(${a}x^{${n}} + ${b}e^x - \\sin x\\right)dx = ${a}\\int x^{${n}}\\,dx + ${b}\\int e^x\\,dx - \\int \\sin x\\,dx$$`,
+            `$$= \\frac{${a}}{${n + 1}}x^{${n + 1}} + ${b}e^x + \\cos x + C$$`
+          ],
+          answer: `$$\\frac{${a}}{${n + 1}}x^{${n + 1}} + ${b}e^x + \\cos x + C \\quad (C \\text{ は積分定数})$$`
+        });
       }
-    ];
+
+      for (let i = 1; i <= 30; i++) {
+        const k = (i % 4) + 2;
+        const m = (i % 5) + 1;
+        const p = (i % 4) + 2;
+        list.push({
+          id: `indef-applied-${i}`,
+          section: "indefinite",
+          level: "応用",
+          topic: "置換積分法（1次式・合成関数）",
+          title: `不定積分 応用 ${i}`,
+          statement: `$$\\int (${k}x + ${m})^{${p}}\\,dx$$ を求めよ。`,
+          point: `$t = ${k}x + ${m}$ とおくと $dt = ${k}\\,dx$ なので、$\\frac{1}{${k}}$ を前に出します。`,
+          table: {
+            headers: ["$x$", "$x \\to t$"],
+            rows: [[`$t = ${k}x + ${m}$`, `$$dx = \\frac{1}{${k}}\\,dt$$`]]
+          },
+          steps: [
+            `$$t = ${k}x + ${m}$$ とおくと $$dx = \\frac{1}{${k}}\\,dt$$`,
+            `$$\\int (${k}x + ${m})^{${p}}\\,dx = \\frac{1}{${k}}\\int t^{${p}}\\,dt = \\frac{1}{${k(${p + 1})}}(${k}x + ${m})^{${p + 1}} + C$$`
+          ],
+          answer: `$$\\frac{1}{${k * (p + 1)}}(${k}x + ${m})^{${p + 1}} + C \\quad (C \\text{ は積分定数})$$`
+        });
+      }
+
+      for (let i = 1; i <= 24; i++) {
+        const c = (i % 3) + 1;
+        list.push({
+          id: `indef-advanced-${i}`,
+          section: "indefinite",
+          level: "発展",
+          topic: "部分積分法・対数・三角関数",
+          title: `不定積分 発展 ${i}`,
+          statement: `$$\\int ${c}x e^{x}\\,dx$$ を求めよ。`,
+          point: `微分すると次数が下がる $x$ を微分側、積分しやすい $e^x$ を積分側に選び部分積分法を適用します。`,
+          steps: [
+            `$$\\int ${c}x e^x\\,dx = ${c}\\left[x e^x - \\int e^x\\,dx\\right]$$`,
+            `$$= ${c}(x - 1)e^x + C$$`
+          ],
+          answer: `$$${c}(x - 1)e^x + C \\quad (C \\text{ は積分定数})$$`
+        });
+      }
+
+      for (let i = 1; i <= 12; i++) {
+        const w = (i % 4) + 1;
+        const coeff = 2 * w;
+        list.push({
+          id: `indef-exam-${i}`,
+          section: "indefinite",
+          level: "入試対策",
+          topic: "不定積分（三角関数・倍角変形）",
+          title: `不定積分 入試対策 ${i}`,
+          statement: `$$\\int \\cos^2(${w}x)\\,dx$$ を求めよ。`,
+          point: `半角公式 $\\cos^2\\alpha = \\frac{1 + \\cos 2\\alpha}{2}$ を $\\alpha = ${w}x$ に適用して次数を下げます。`,
+          steps: [
+            `$$\\cos^2(${w}x) = \\frac{1 + \\cos(${coeff}x)}{2}$$`,
+            `$$\\int \\cos^2(${w}x)\\,dx = \\frac{1}{2}\\left(x + \\frac{1}{${coeff}}\\sin(${coeff}x)\\right) + C = \\frac{1}{2}x + \\frac{1}{${2 * coeff}}\\sin(${coeff}x) + C$$`
+          ],
+          answer: `$$\\frac{1}{2}x + \\frac{1}{${2 * coeff}}\\sin(${coeff}x) + C \\quad (C \\text{ は積分定数})$$`
+        });
+      }
+
+      // 2. 定積分（96問：基礎28, 応用28, 発展28, 入試対策12）
+      for (let i = 1; i <= 28; i++) {
+        const u = (i % 4) + 1;
+        const k = (i % 3) + 1;
+        const val = k * ((u ** 3) / 3);
+        list.push({
+          id: `def-basic-${i}`,
+          section: "definite",
+          level: "基礎",
+          topic: "定積分の基本計算",
+          title: `定積分 基礎 ${i}`,
+          statement: `$$\\int_0^{${u}} ${3 * k}x^2\\,dx$$ を求めよ。`,
+          point: `原始関数 $${k}x^3$ を求めて上端 $${u}$ と下端 $0$ を代入します。`,
+          steps: [
+            `$$\\int_0^{${u}} ${3 * k}x^2\\,dx = \\Big[${k}x^3\\Big]_0^{${u}}$$`,
+            `$$= ${k} \\cdot ${u}^3 - 0 = ${3 * k * (u ** 3) / 3}$$`
+          ],
+          answer: `$$${val}$$`
+        });
+      }
+
+      for (let i = 1; i <= 28; i++) {
+        const m = (i % 4) + 1;
+        list.push({
+          id: `def-applied-${i}`,
+          section: "definite",
+          level: "応用",
+          topic: "定積分の置換積分（1次式・三角）",
+          title: `定積分 応用 ${i}`,
+          statement: `$$\\int_0^{1} ${m}(x + 1)^2\\,dx$$ を求めよ。`,
+          point: `$t = x + 1$ と置換すると $dt = dx$ で、積分区間は $1$ から $2$ に変わります。`,
+          table: {
+            headers: ["$x$", "$0 \\to 1$"],
+            rows: [["$t$", "$1 \\to 2$"]]
+          },
+          steps: [
+            `$$t = x + 1$$ とおくと $$dx = dt$$`,
+            `$$\\int_0^1 ${m}(x + 1)^2\\,dx = ${m}\\int_1^2 t^2\\,dt = ${m}\\left[\\frac{1}{3}t^3\\right]_1^2 = \\frac{7${m}}{3}$$`
+          ],
+          answer: `$$\\frac{${7 * m}}{3}$$`
+        });
+      }
+
+      for (let i = 1; i <= 28; i++) {
+        const a = (i % 3) + 2;
+        const r2 = a * a;
+        list.push({
+          id: `def-advanced-${i}`,
+          section: "definite",
+          level: "発展",
+          topic: "無理関数・分数関数の置換積分",
+          title: `定積分 発展 ${i}`,
+          statement: `$$\\int_0^{${a}} \\sqrt{${r2} - x^2}\\,dx$$ を求めよ。`,
+          point: `$\\sqrt{${a}^2 - x^2}$ 型なので $x = ${a}\\sin\\theta$（$0 \\leqq \\theta \\leqq \\frac{\\pi}{2}$）とおきます。`,
+          table: {
+            headers: ["$x$", `$0 \\to ${a}$`],
+            rows: [["$\\theta$", "$$0 \\to \\frac{\\pi}{2}$$"]]
+          },
+          steps: [
+            `$$x = ${a}\\sin\\theta$$ とおくと $$dx = ${a}\\cos\\theta\\,d\\theta$$、$$\\sqrt{${r2} - x^2} = ${a}\\cos\\theta$$`,
+            `$$\\int_0^{${a}} \\sqrt{${r2} - x^2}\\,dx = \\int_0^{\\frac{\\pi}{2}} ${r2}\\cos^2\\theta\\,d\\theta = \\frac{${r2}}{2}\\left[\\theta + \\frac{\\sin 2\\theta}{2}\\right]_0^{\\frac{\\pi}{2}} = \\frac{${r2}\\pi}{4}$$`
+          ],
+          answer: `$$\\frac{${r2}\\pi}{4}$$`
+        });
+      }
+
+      for (let i = 1; i <= 12; i++) {
+        const c = (i % 3) + 1;
+        list.push({
+          id: `def-exam-${i}`,
+          section: "definite",
+          level: "入試対策",
+          topic: "定積分の対称性・折り返し等式",
+          title: `定積分 入試対策 ${i}`,
+          statement: `$$\\int_0^{\\frac{\\pi}{2}} \\frac{${c}\\sin x}{\\sin x + \\cos x}\\,dx$$ を求めよ。`,
+          point: `$x = \\frac{\\pi}{2} - t$ の置換で $\\sin$ と $\\cos$ を入れ替えた式と足し合わせると、被積分関数が定数になります。`,
+          table: {
+            headers: ["$x$", "$$0 \\to \\frac{\\pi}{2}$$"],
+            rows: [["$t$", "$$\\frac{\\pi}{2} \\to 0$$"]]
+          },
+          steps: [
+            `$$I = \\int_0^{\\frac{\\pi}{2}} \\frac{${c}\\sin x}{\\sin x + \\cos x}\\,dx$$ とすると、$$x = \\frac{\\pi}{2} - t$$ より $$I = \\int_0^{\\frac{\\pi}{2}} \\frac{${c}\\cos x}{\\sin x + \\cos x}\\,dx$$`,
+            `辺々を加えて $$2I = \\int_0^{\\frac{\\pi}{2}} ${c}\\,dx = \\frac{${c}\\pi}{2}$$ より $$I = \\frac{${c}\\pi}{4}$$`
+          ],
+          answer: `$$\\frac{${c}\\pi}{4}$$`
+        });
+      }
+
+      return list;
+    }
+
+    const PROBLEMS = buildProblems();
 
     let state = {
       section: "formulas",
@@ -950,6 +882,16 @@
       } catch (e) {
         // ストレージ制限時は無視
       }
+    }
+
+    function resetAllProgress() {
+      if (!window.confirm("すべての学習進捗（完了・要復習）をリセットしますか？")) {
+        return;
+      }
+      state.progress = {};
+      saveProgress();
+      updateProgressHeader();
+      renderProblems();
     }
 
     function getStatus(problemId) {
@@ -1235,6 +1177,8 @@
     document.getElementById("resetOrderBtn").addEventListener("click", () => {
       resetOrder();
     });
+
+    document.getElementById("resetProgressBtn").addEventListener("click", resetAllProgress);
 
     window.addEventListener("DOMContentLoaded", () => {
       updateProgressHeader();
