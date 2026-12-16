@@ -21,8 +21,6 @@
       --ok-soft: #dcfce7;
       --warn: #b45309;
       --warn-soft: #fef3c7;
-      --danger: #b91c1c;
-      --danger-soft: #fee2e2;
       --point-bg: #eef4ff;
       --point-line: #3b82f6;
       --radius: 14px;
@@ -617,7 +615,7 @@
   </main>
 
   <script>
-    const STORAGE_KEY = "integral_study_progress_v2";
+    const STORAGE_KEY = "integral_study_progress_v3";
     const PAGE_SIZE = 20;
 
     const FORMULA_GROUPS = [
@@ -678,7 +676,6 @@
       }
     ];
 
-    // 教科書順（基礎 -> 応用 -> 発展 -> 入試対策）で不定積分96問・定積分96問＝全192問を自動生成
     function buildProblems() {
       const list = [];
 
@@ -687,19 +684,20 @@
         const a = (i % 5) + 1;
         const b = ((i * 2) % 6) + 1;
         const n = (i % 4) + 2;
+        const nextPow = n + 1;
         list.push({
-          id: `indef-basic-${i}`,
+          id: "indef-basic-" + i,
           section: "indefinite",
           level: "基礎",
           topic: "基本の不定積分（整式・指数・三角）",
-          title: `不定積分 基礎 ${i}`,
-          statement: `$$\\int \\left(${a}x^{${n}} + ${b}e^x - \\sin x\\right)dx$$ を求めよ。`,
-          point: `各項を分けて基本公式 $\\int x^n\\,dx = \\frac{1}{n+1}x^{n+1}+C$、$\\int e^x\\,dx = e^x+C$、$\\int \\sin x\\,dx = -\\cos x+C$ を使います。`,
+          title: "不定積分 基礎 " + i,
+          statement: "$$\\int \\left(" + a + "x^{" + n + "} + " + b + "e^x - \\sin x\\right)dx$$ を求めよ。",
+          point: "各項を分けて基本公式 $\\int x^n\\,dx = \\frac{1}{n+1}x^{n+1}+C$、$\\int e^x\\,dx = e^x+C$、$\\int \\sin x\\,dx = -\\cos x+C$ を使います。",
           steps: [
-            `$$\\int \\left(${a}x^{${n}} + ${b}e^x - \\sin x\\right)dx = ${a}\\int x^{${n}}\\,dx + ${b}\\int e^x\\,dx - \\int \\sin x\\,dx$$`,
-            `$$= \\frac{${a}}{${n + 1}}x^{${n + 1}} + ${b}e^x + \\cos x + C$$`
+            "$$\\int \\left(" + a + "x^{" + n + "} + " + b + "e^x - \\sin x\\right)dx = " + a + "\\int x^{" + n + "}\\,dx + " + b + "\\int e^x\\,dx - \\int \\sin x\\,dx$$",
+            "$$= \\frac{" + a + "}{" + nextPow + "}x^{" + nextPow + "} + " + b + "e^x + \\cos x + C$$"
           ],
-          answer: `$$\\frac{${a}}{${n + 1}}x^{${n + 1}} + ${b}e^x + \\cos x + C \\quad (C \\text{ は積分定数})$$`
+          answer: "$$\\frac{" + a + "}{" + nextPow + "}x^{" + nextPow + "} + " + b + "e^x + \\cos x + C \\quad (C \\text{ は積分定数})$$"
         });
       }
 
@@ -707,60 +705,63 @@
         const k = (i % 4) + 2;
         const m = (i % 5) + 1;
         const p = (i % 4) + 2;
+        const nextP = p + 1;
+        const denom = k * nextP;
         list.push({
-          id: `indef-applied-${i}`,
+          id: "indef-applied-" + i,
           section: "indefinite",
           level: "応用",
           topic: "置換積分法（1次式・合成関数）",
-          title: `不定積分 応用 ${i}`,
-          statement: `$$\\int (${k}x + ${m})^{${p}}\\,dx$$ を求めよ。`,
-          point: `$t = ${k}x + ${m}$ とおくと $dt = ${k}\\,dx$ なので、$\\frac{1}{${k}}$ を前に出します。`,
+          title: "不定積分 応用 " + i,
+          statement: "$$\\int (" + k + "x + " + m + ")^{" + p + "}\\,dx$$ を求めよ。",
+          point: "$t = " + k + "x + " + m + "$ とおくと $dt = " + k + "\\,dx$ なので、$\\frac{1}{" + k + "}$ を前に出します。",
           table: {
             headers: ["$x$", "$x \\to t$"],
-            rows: [[`$t = ${k}x + ${m}$`, `$$dx = \\frac{1}{${k}}\\,dt$$`]]
+            rows: [["$t = " + k + "x + " + m + "$", "$$dx = \\frac{1}{" + k + "}\\,dt$$"]]
           },
           steps: [
-            `$$t = ${k}x + ${m}$$ とおくと $$dx = \\frac{1}{${k}}\\,dt$$`,
-            `$$\\int (${k}x + ${m})^{${p}}\\,dx = \\frac{1}{${k}}\\int t^{${p}}\\,dt = \\frac{1}{${k(${p + 1})}}(${k}x + ${m})^{${p + 1}} + C$$`
+            "$$t = " + k + "x + " + m + "$$ とおくと $$dx = \\frac{1}{" + k + "}\\,dt$$",
+            "$$\\int (" + k + "x + " + m + ")^{" + p + "}\\,dx = \\frac{1}{" + k + "}\\int t^{" + p + "}\\,dt = \\frac{1}{" + denom + "}(" + k + "x + " + m + ")^{" + nextP + "} + C$$"
           ],
-          answer: `$$\\frac{1}{${k * (p + 1)}}(${k}x + ${m})^{${p + 1}} + C \\quad (C \\text{ は積分定数})$$`
+          answer: "$$\\frac{1}{" + denom + "}(" + k + "x + " + m + ")^{" + nextP + "} + C \\quad (C \\text{ は積分定数})$$"
         });
       }
 
       for (let i = 1; i <= 24; i++) {
         const c = (i % 3) + 1;
         list.push({
-          id: `indef-advanced-${i}`,
+          id: "indef-advanced-" + i,
           section: "indefinite",
           level: "発展",
           topic: "部分積分法・対数・三角関数",
-          title: `不定積分 発展 ${i}`,
-          statement: `$$\\int ${c}x e^{x}\\,dx$$ を求めよ。`,
-          point: `微分すると次数が下がる $x$ を微分側、積分しやすい $e^x$ を積分側に選び部分積分法を適用します。`,
+          title: "不定積分 発展 " + i,
+          statement: "$$\\int " + c + "x e^{x}\\,dx$$ を求めよ。",
+          point: "微分すると次数が下がる $x$ を微分側、積分しやすい $e^x$ を積分側に選び部分積分法を適用します。",
           steps: [
-            `$$\\int ${c}x e^x\\,dx = ${c}\\left[x e^x - \\int e^x\\,dx\\right]$$`,
-            `$$= ${c}(x - 1)e^x + C$$`
+            "$$\\int " + c + "x e^x\\,dx = " + c + "\\left[x e^x - \\int e^x\\,dx\\right]$$",
+            "$$= " + c + "(x - 1)e^x + C$$"
           ],
-          answer: `$$${c}(x - 1)e^x + C \\quad (C \\text{ は積分定数})$$`
+          answer: "$$" + c + "(x - 1)e^x + C \\quad (C \\text{ は積分定数})$$"
         });
       }
 
       for (let i = 1; i <= 12; i++) {
         const w = (i % 4) + 1;
         const coeff = 2 * w;
+        const denom2 = 2 * coeff;
         list.push({
-          id: `indef-exam-${i}`,
+          id: "indef-exam-" + i,
           section: "indefinite",
           level: "入試対策",
           topic: "不定積分（三角関数・倍角変形）",
-          title: `不定積分 入試対策 ${i}`,
-          statement: `$$\\int \\cos^2(${w}x)\\,dx$$ を求めよ。`,
-          point: `半角公式 $\\cos^2\\alpha = \\frac{1 + \\cos 2\\alpha}{2}$ を $\\alpha = ${w}x$ に適用して次数を下げます。`,
+          title: "不定積分 入試対策 " + i,
+          statement: "$$\\int \\cos^2(" + w + "x)\\,dx$$ を求めよ。",
+          point: "半角公式 $\\cos^2\\alpha = \\frac{1 + \\cos 2\\alpha}{2}$ を $\\alpha = " + w + "x$ に適用して次数を下げます。",
           steps: [
-            `$$\\cos^2(${w}x) = \\frac{1 + \\cos(${coeff}x)}{2}$$`,
-            `$$\\int \\cos^2(${w}x)\\,dx = \\frac{1}{2}\\left(x + \\frac{1}{${coeff}}\\sin(${coeff}x)\\right) + C = \\frac{1}{2}x + \\frac{1}{${2 * coeff}}\\sin(${coeff}x) + C$$`
+            "$$\\cos^2(" + w + "x) = \\frac{1 + \\cos(" + coeff + "x)}{2}$$",
+            "$$\\int \\cos^2(" + w + "x)\\,dx = \\frac{1}{2}\\left(x + \\frac{1}{" + coeff + "}\\sin(" + coeff + "x)\\right) + C = \\frac{1}{2}x + \\frac{1}{" + denom2 + "}\\sin(" + coeff + "x) + C$$"
           ],
-          answer: `$$\\frac{1}{2}x + \\frac{1}{${2 * coeff}}\\sin(${coeff}x) + C \\quad (C \\text{ は積分定数})$$`
+          answer: "$$\\frac{1}{2}x + \\frac{1}{" + denom2 + "}\\sin(" + coeff + "x) + C \\quad (C \\text{ は積分定数})$$"
         });
       }
 
@@ -768,87 +769,90 @@
       for (let i = 1; i <= 28; i++) {
         const u = (i % 4) + 1;
         const k = (i % 3) + 1;
-        const val = k * ((u ** 3) / 3);
+        const coeff3 = 3 * k;
+        const val = k * u * u * u;
         list.push({
-          id: `def-basic-${i}`,
+          id: "def-basic-" + i,
           section: "definite",
           level: "基礎",
           topic: "定積分の基本計算",
-          title: `定積分 基礎 ${i}`,
-          statement: `$$\\int_0^{${u}} ${3 * k}x^2\\,dx$$ を求めよ。`,
-          point: `原始関数 $${k}x^3$ を求めて上端 $${u}$ と下端 $0$ を代入します。`,
+          title: "定積分 基礎 " + i,
+          statement: "$$\\int_0^{" + u + "} " + coeff3 + "x^2\\,dx$$ を求めよ。",
+          point: "原始関数 $" + k + "x^3$ を求めて上端 $" + u + "$ と下端 $0$ を代入します。",
           steps: [
-            `$$\\int_0^{${u}} ${3 * k}x^2\\,dx = \\Big[${k}x^3\\Big]_0^{${u}}$$`,
-            `$$= ${k} \\cdot ${u}^3 - 0 = ${3 * k * (u ** 3) / 3}$$`
+            "$$\\int_0^{" + u + "} " + coeff3 + "x^2\\,dx = \\Big[" + k + "x^3\\Big]_0^{" + u + "}$$",
+            "$$= " + k + " \\cdot " + u + "^3 - 0 = " + val + "$$"
           ],
-          answer: `$$${val}$$`
+          answer: "$$" + val + "$$"
         });
       }
 
       for (let i = 1; i <= 28; i++) {
         const m = (i % 4) + 1;
+        const num = 7 * m;
         list.push({
-          id: `def-applied-${i}`,
+          id: "def-applied-" + i,
           section: "definite",
           level: "応用",
           topic: "定積分の置換積分（1次式・三角）",
-          title: `定積分 応用 ${i}`,
-          statement: `$$\\int_0^{1} ${m}(x + 1)^2\\,dx$$ を求めよ。`,
-          point: `$t = x + 1$ と置換すると $dt = dx$ で、積分区間は $1$ から $2$ に変わります。`,
+          title: "定積分 応用 " + i,
+          statement: "$$\\int_0^{1} " + m + "(x + 1)^2\\,dx$$ を求めよ。",
+          point: "$t = x + 1$ と置換すると $dt = dx$ で、積分区間は $1$ から $2$ に変わります。",
           table: {
             headers: ["$x$", "$0 \\to 1$"],
             rows: [["$t$", "$1 \\to 2$"]]
           },
           steps: [
-            `$$t = x + 1$$ とおくと $$dx = dt$$`,
-            `$$\\int_0^1 ${m}(x + 1)^2\\,dx = ${m}\\int_1^2 t^2\\,dt = ${m}\\left[\\frac{1}{3}t^3\\right]_1^2 = \\frac{7${m}}{3}$$`
+            "$$t = x + 1$$ とおくと $$dx = dt$$",
+            "$$\\int_0^1 " + m + "(x + 1)^2\\,dx = " + m + "\\int_1^2 t^2\\,dt = " + m + "\\left[\\frac{1}{3}t^3\\right]_1^2 = \\frac{" + num + "}{3}$$"
           ],
-          answer: `$$\\frac{${7 * m}}{3}$$`
+          answer: "$$\\frac{" + num + "}{3}$$"
         });
       }
 
       for (let i = 1; i <= 28; i++) {
         const a = (i % 3) + 2;
         const r2 = a * a;
+        const halfR2 = r2 / 2;
         list.push({
-          id: `def-advanced-${i}`,
+          id: "def-advanced-" + i,
           section: "definite",
           level: "発展",
           topic: "無理関数・分数関数の置換積分",
-          title: `定積分 発展 ${i}`,
-          statement: `$$\\int_0^{${a}} \\sqrt{${r2} - x^2}\\,dx$$ を求めよ。`,
-          point: `$\\sqrt{${a}^2 - x^2}$ 型なので $x = ${a}\\sin\\theta$（$0 \\leqq \\theta \\leqq \\frac{\\pi}{2}$）とおきます。`,
+          title: "定積分 発展 " + i,
+          statement: "$$\\int_0^{" + a + "} \\sqrt{" + r2 + " - x^2}\\,dx$$ を求めよ。",
+          point: "$\\sqrt{" + a + "^2 - x^2}$ 型なので $x = " + a + "\\sin\\theta$（$0 \\leqq \\theta \\leqq \\frac{\\pi}{2}$）とおきます。",
           table: {
-            headers: ["$x$", `$0 \\to ${a}$`],
+            headers: ["$x$", "$0 \\to " + a + "$"],
             rows: [["$\\theta$", "$$0 \\to \\frac{\\pi}{2}$$"]]
           },
           steps: [
-            `$$x = ${a}\\sin\\theta$$ とおくと $$dx = ${a}\\cos\\theta\\,d\\theta$$、$$\\sqrt{${r2} - x^2} = ${a}\\cos\\theta$$`,
-            `$$\\int_0^{${a}} \\sqrt{${r2} - x^2}\\,dx = \\int_0^{\\frac{\\pi}{2}} ${r2}\\cos^2\\theta\\,d\\theta = \\frac{${r2}}{2}\\left[\\theta + \\frac{\\sin 2\\theta}{2}\\right]_0^{\\frac{\\pi}{2}} = \\frac{${r2}\\pi}{4}$$`
+            "$$x = " + a + "\\sin\\theta$$ とおくと $$dx = " + a + "\\cos\\theta\\,d\\theta$$、$$\\sqrt{" + r2 + " - x^2} = " + a + "\\cos\\theta$$",
+            "$$\\int_0^{" + a + "} \\sqrt{" + r2 + " - x^2}\\,dx = \\int_0^{\\frac{\\pi}{2}} " + r2 + "\\cos^2\\theta\\,d\\theta = " + halfR2 + "\\left[\\theta + \\frac{\\sin 2\\theta}{2}\\right]_0^{\\frac{\\pi}{2}} = \\frac{" + r2 + "\\pi}{4}$$"
           ],
-          answer: `$$\\frac{${r2}\\pi}{4}$$`
+          answer: "$$\\frac{" + r2 + "\\pi}{4}$$"
         });
       }
 
       for (let i = 1; i <= 12; i++) {
         const c = (i % 3) + 1;
         list.push({
-          id: `def-exam-${i}`,
+          id: "def-exam-" + i,
           section: "definite",
           level: "入試対策",
           topic: "定積分の対称性・折り返し等式",
-          title: `定積分 入試対策 ${i}`,
-          statement: `$$\\int_0^{\\frac{\\pi}{2}} \\frac{${c}\\sin x}{\\sin x + \\cos x}\\,dx$$ を求めよ。`,
-          point: `$x = \\frac{\\pi}{2} - t$ の置換で $\\sin$ と $\\cos$ を入れ替えた式と足し合わせると、被積分関数が定数になります。`,
+          title: "定積分 入試対策 " + i,
+          statement: "$$\\int_0^{\\frac{\\pi}{2}} \\frac{" + c + "\\sin x}{\\sin x + \\cos x}\\,dx$$ を求めよ。",
+          point: "$x = \\frac{\\pi}{2} - t$ の置換で $\\sin$ と $\\cos$ を入れ替えた式と足し合わせると、被積分関数が定数になります。",
           table: {
             headers: ["$x$", "$$0 \\to \\frac{\\pi}{2}$$"],
             rows: [["$t$", "$$\\frac{\\pi}{2} \\to 0$$"]]
           },
           steps: [
-            `$$I = \\int_0^{\\frac{\\pi}{2}} \\frac{${c}\\sin x}{\\sin x + \\cos x}\\,dx$$ とすると、$$x = \\frac{\\pi}{2} - t$$ より $$I = \\int_0^{\\frac{\\pi}{2}} \\frac{${c}\\cos x}{\\sin x + \\cos x}\\,dx$$`,
-            `辺々を加えて $$2I = \\int_0^{\\frac{\\pi}{2}} ${c}\\,dx = \\frac{${c}\\pi}{2}$$ より $$I = \\frac{${c}\\pi}{4}$$`
+            "$$I = \\int_0^{\\frac{\\pi}{2}} \\frac{" + c + "\\sin x}{\\sin x + \\cos x}\\,dx$$ とすると、$$x = \\frac{\\pi}{2} - t$$ より $$I = \\int_0^{\\frac{\\pi}{2}} \\frac{" + c + "\\cos x}{\\sin x + \\cos x}\\,dx$$",
+            "辺々を加えて $$2I = \\int_0^{\\frac{\\pi}{2}} " + c + "\\,dx = \\frac{" + c + "\\pi}{2}$$ より $$I = \\frac{" + c + "\\pi}{4}$$"
           ],
-          answer: `$$\\frac{${c}\\pi}{4}$$`
+          answer: "$$\\frac{" + c + "\\pi}{4}$$"
         });
       }
 
@@ -919,9 +923,9 @@
         if (st === "review") reviewCount++;
       }
       const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
-      document.getElementById("progressText").textContent = `完了: ${doneCount} / ${total} 問（${pct}%）`;
-      document.getElementById("reviewCountText").textContent = `要復習: ${reviewCount} 問`;
-      document.getElementById("progressBar").style.width = `${pct}%`;
+      document.getElementById("progressText").textContent = "完了: " + doneCount + " / " + total + " 問（" + pct + "%）";
+      document.getElementById("reviewCountText").textContent = "要復習: " + reviewCount + " 問";
+      document.getElementById("progressBar").style.width = pct + "%";
     }
 
     function shuffleArray(arr) {
@@ -956,17 +960,17 @@
 
     function renderFormulas() {
       const container = document.getElementById("formulaSection");
-      container.innerHTML = `<div class="formula-grid">${FORMULA_GROUPS.map((group) => `
-        <article class="formula-card">
-          <h3>${group.title}</h3>
-          ${group.items.map((item) => `
-            <div class="formula-item">
-              <span class="formula-title">${item.label}</span>
-              <div>${item.math}</div>
-            </div>
-          `).join("")}
-        </article>
-      `).join("")}</div>`;
+      container.innerHTML = "<div class=\"formula-grid\">" + FORMULA_GROUPS.map((group) => (
+        "<article class=\"formula-card\">" +
+          "<h3>" + group.title + "</h3>" +
+          group.items.map((item) => (
+            "<div class=\"formula-item\">" +
+              "<span class=\"formula-title\">" + item.label + "</span>" +
+              "<div>" + item.math + "</div>" +
+            "</div>"
+          )).join("") +
+        "</article>"
+      )).join("") + "</div>";
       typesetMath(container);
     }
 
@@ -985,19 +989,19 @@
       if (!tableData || !Array.isArray(tableData.headers) || !Array.isArray(tableData.rows)) {
         return "";
       }
-      const ths = tableData.headers.map((h) => `<th>${h}</th>`).join("");
+      const ths = tableData.headers.map((h) => "<th>" + h + "</th>").join("");
       const trs = tableData.rows
         .filter((r) => Array.isArray(r))
-        .map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join("")}</tr>`)
+        .map((row) => "<tr>" + row.map((cell) => "<td>" + cell + "</td>").join("") + "</tr>")
         .join("");
-      return `
-        <div class="table-wrap">
-          <table class="correspondence-table">
-            <thead><tr>${ths}</tr></thead>
-            <tbody>${trs}</tbody>
-          </table>
-        </div>
-      `;
+      return (
+        "<div class=\"table-wrap\">" +
+          "<table class=\"correspondence-table\">" +
+            "<thead><tr>" + ths + "</tr></thead>" +
+            "<tbody>" + trs + "</tbody>" +
+          "</table>" +
+        "</div>"
+      );
     }
 
     function renderProblems() {
@@ -1013,49 +1017,49 @@
       const start = (state.page - 1) * PAGE_SIZE;
       const pageItems = filtered.slice(start, start + PAGE_SIZE);
 
-      countEl.textContent = `${totalItems}件表示（${state.page} / ${totalPages}ページ）`;
+      countEl.textContent = totalItems + "件表示（" + state.page + " / " + totalPages + "ページ）";
 
       if (pageItems.length === 0) {
-        listEl.innerHTML = `<div class="empty-state">条件に一致する問題はありません。フィルターを変更してください。</div>`;
+        listEl.innerHTML = "<div class=\"empty-state\">条件に一致する問題はありません。フィルターを変更してください。</div>";
         paginationEl.innerHTML = "";
         return;
       }
 
       listEl.innerHTML = pageItems.map((p) => {
         const st = getStatus(p.id);
-        const levelClass = p.level === "入試対策" ? "level-入試対策" : `level-${p.level}`;
+        const levelClass = p.level === "入試対策" ? "level-入試対策" : "level-" + p.level;
         const levelLabel = p.level === "入試対策" ? "入試対策問題" : p.level;
-        const stepsHtml = (p.steps || []).map((s) => `<div class="step-line">${s}</div>`).join("");
+        const stepsHtml = (p.steps || []).map((s) => "<div class=\"step-line\">" + s + "</div>").join("");
 
-        return `
-          <article class="problem-card" data-id="${p.id}">
-            <div class="problem-meta">
-              <div class="badges">
-                <span class="badge ${levelClass}">${levelLabel}</span>
-                <span class="badge">${p.topic}</span>
-              </div>
-              <div class="status-group" role="group" aria-label="学習状況">
-                <button type="button" class="status-btn ${st === "done" ? "active-done" : ""}" data-set-status="done">完了</button>
-                <button type="button" class="status-btn ${st === "review" ? "active-review" : ""}" data-set-status="review">要復習</button>
-                <button type="button" class="status-btn ${st === "none" ? "active-none" : ""}" data-set-status="none">未着手</button>
-              </div>
-            </div>
-            <h2 class="problem-heading">${p.title}</h2>
-            <div class="problem-statement">${p.statement}</div>
-            <details class="solution-box">
-              <summary>解説・解答を見る</summary>
-              <div class="solution-body">
-                <div class="point-box">
-                  <span class="point-title">着眼点・ポイント</span>
-                  <div>${p.point}</div>
-                </div>
-                ${renderTable(p.table)}
-                <div class="steps-box">${stepsHtml}</div>
-                <div class="answer-box">答：${p.answer}</div>
-              </div>
-            </details>
-          </article>
-        `;
+        return (
+          "<article class=\"problem-card\" data-id=\"" + p.id + "\">" +
+            "<div class=\"problem-meta\">" +
+              "<div class=\"badges\">" +
+                "<span class=\"badge " + levelClass + "\">" + levelLabel + "</span>" +
+                "<span class=\"badge\">" + p.topic + "</span>" +
+              "</div>" +
+              "<div class=\"status-group\" role=\"group\" aria-label=\"学習状況\">" +
+                "<button type=\"button\" class=\"status-btn " + (st === "done" ? "active-done" : "") + "\" data-set-status=\"done\">完了</button>" +
+                "<button type=\"button\" class=\"status-btn " + (st === "review" ? "active-review" : "") + "\" data-set-status=\"review\">要復習</button>" +
+                "<button type=\"button\" class=\"status-btn " + (st === "none" ? "active-none" : "") + "\" data-set-status=\"none\">未着手</button>" +
+              "</div>" +
+            "</div>" +
+            "<h2 class=\"problem-heading\">" + p.title + "</h2>" +
+            "<div class=\"problem-statement\">" + p.statement + "</div>" +
+            "<details class=\"solution-box\">" +
+              "<summary>解説・解答を見る</summary>" +
+              "<div class=\"solution-body\">" +
+                "<div class=\"point-box\">" +
+                  "<span class=\"point-title\">着眼点・ポイント</span>" +
+                  "<div>" + p.point + "</div>" +
+                "</div>" +
+                renderTable(p.table) +
+                "<div class=\"steps-box\">" + stepsHtml + "</div>" +
+                "<div class=\"answer-box\">答：" + p.answer + "</div>" +
+              "</div>" +
+            "</details>" +
+          "</article>"
+        );
       }).join("");
 
       listEl.querySelectorAll(".status-btn").forEach((btn) => {
@@ -1083,11 +1087,11 @@
         paginationEl.innerHTML = "";
         return;
       }
-      let html = `<button type="button" class="page-btn" ${state.page <= 1 ? "disabled" : ""} data-page="${state.page - 1}">前へ</button>`;
+      let html = "<button type=\"button\" class=\"page-btn\" " + (state.page <= 1 ? "disabled" : "") + " data-page=\"" + (state.page - 1) + "\">前へ</button>";
       for (let i = 1; i <= totalPages; i++) {
-        html += `<button type="button" class="page-btn ${i === state.page ? "active" : ""}" data-page="${i}">${i}</button>`;
+        html += "<button type=\"button\" class=\"page-btn " + (i === state.page ? "active" : "") + "\" data-page=\"" + i + "\">" + i + "</button>";
       }
-      html += `<button type="button" class="page-btn" ${state.page >= totalPages ? "disabled" : ""} data-page="${state.page + 1}">次へ</button>`;
+      html += "<button type=\"button\" class=\"page-btn\" " + (state.page >= totalPages ? "disabled" : "") + " data-page=\"" + (state.page + 1) + "\">次へ</button>";
       paginationEl.innerHTML = html;
 
       paginationEl.querySelectorAll(".page-btn").forEach((btn) => {
